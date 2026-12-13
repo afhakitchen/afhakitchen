@@ -4,318 +4,76 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#111111" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>AfHa Kitchen - Melapalayam | Homemade with Love</title>
   <style>
-    :root {
-      --bg: #0f0f0f;
-      --card: #1c1c1c;
-      --gold: #ffcc00;
-      --red: #e52521;
-      --green: #16a34a;
-      --text: #ffffff;
-      --muted: #b3b3b3;
-    }
+    :root { --bg: #0f0f0f; --card: #1c1c1c; --gold: #ffcc00; --red: #e52521; --green: #16a34a; --text: #ffffff; --muted: #b3b3b3; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 95px; }
-    .header {
-      background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
-      padding: 18px 16px;
-      text-align: center;
-      border-bottom: 3px solid var(--gold);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-    }
+    .header { background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%); padding: 18px 16px; text-align: center; border-bottom: 3px solid var(--gold); position: sticky; top: 0; z-index: 50; }
     .brand-title { font-size: 26px; font-weight: 900; color: var(--gold); letter-spacing: 0.5px; }
     .brand-title span { color: #ffffff; }
     .tagline { font-size: 13px; color: #ff6b6b; font-weight: 600; margin-top: 2px; }
     .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
-    .badge {
-      background: #262626;
-      border: 1px solid #3d3d3d;
-      color: #f5f5f5;
-      font-size: 11px;
-      padding: 4px 8px;
-      border-radius: 20px;
-      font-weight: 600;
-    }
+    .badge { background: #262626; border: 1px solid #3d3d3d; color: #f5f5f5; font-size: 11px; padding: 4px 8px; border-radius: 20px; font-weight: 600; }
     .badge.highlight { background: var(--gold); color: #000; border-color: var(--gold); }
-    .info-strip {
-      background: #1e1600;
-      border-bottom: 1px solid #4d3900;
-      color: #ffd633;
-      font-size: 12px;
-      text-align: center;
-      padding: 8px 12px;
-      line-height: 1.4;
-    }
+    .info-strip { background: #1e1600; border-bottom: 1px solid #4d3900; color: #ffd633; font-size: 12px; text-align: center; padding: 8px 12px; line-height: 1.4; }
     .container { max-width: 540px; margin: 0 auto; padding: 14px; }
-    .section-title {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--gold);
-      margin: 14px 0 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .menu-card {
-      background: var(--card);
-      border: 1px solid #2e2e2e;
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
+    .section-title { font-size: 17px; font-weight: 800; color: var(--gold); margin: 14px 0 10px; display: flex; align-items: center; gap: 6px; }
+    .menu-card { background: var(--card); border: 1px solid #2e2e2e; border-radius: 14px; padding: 14px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .menu-card.offer { border: 1.5px solid var(--gold); background: linear-gradient(145deg, #241e08, #1a1a1a); }
-    .item-thumb {
-      width: 72px;
-      height: 72px;
-      flex-shrink: 0;
-      border-radius: 12px;
-      object-fit: cover;
-      background: #2a2a2a;
-      border: 1px solid #333;
-    }
+    .item-thumb { width: 72px; height: 72px; flex-shrink: 0; border-radius: 12px; object-fit: cover; background: #2a2a2a; border: 1px solid #333; }
     .menu-card.offer .item-thumb { border-color: var(--gold); }
     .item-info { flex: 1; min-width: 0; }
-    @media (max-width: 380px) { .item-thumb { width: 60px; height: 60px; } .menu-card { gap: 10px; } }
-    .offer-slider {
-      position: relative;
-      max-width: 540px;
-      margin: 14px auto 0;
-      padding: 0 14px;
-    }
-    .slider-track {
-      display: flex;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      border-radius: 16px;
-      border: 1.5px solid var(--gold);
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
-    }
+    .offer-slider { position: relative; max-width: 540px; margin: 14px auto 0; padding: 0 14px; }
+    .slider-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; border-radius: 16px; border: 1.5px solid var(--gold); scrollbar-width: none; }
     .slider-track::-webkit-scrollbar { display: none; }
-    .slide {
-      position: relative;
-      flex: 0 0 100%;
-      aspect-ratio: 3 / 2;
-      scroll-snap-align: start;
-      overflow: hidden;
-      background: #000;
-    }
-    .slide-bg {
-      position: absolute;
-      inset: -20px;
-      background-size: cover;
-      background-position: center;
-      filter: blur(18px) brightness(0.5);
-    }
-    .slide img {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-    .slider-arrow {
-      position: absolute;
-      top: calc(50% - 8px);
-      transform: translateY(-50%);
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(0,0,0,0.6);
-      color: var(--gold);
-      font-size: 20px;
-      font-weight: 900;
-      cursor: pointer;
-      z-index: 2;
-    }
+    .slide { position: relative; flex: 0 0 100%; aspect-ratio: 3 / 2; scroll-snap-align: start; overflow: hidden; background: #000; }
+    .slide-bg { position: absolute; inset: -20px; background-size: cover; background-position: center; filter: blur(18px) brightness(0.5); }
+    .slide img { position: relative; width: 100%; height: 100%; object-fit: contain; display: block; }
+    .slider-arrow { position: absolute; top: calc(50% - 8px); transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: none; background: rgba(0,0,0,0.6); color: var(--gold); font-size: 20px; font-weight: 900; cursor: pointer; z-index: 2; }
     .slider-arrow.prev { left: 22px; }
     .slider-arrow.next { right: 22px; }
     .slider-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
-    .slider-dots button {
-      width: 8px;
-      height: 8px;
-      border-radius: 8px;
-      border: none;
-      background: #444;
-      padding: 0;
-      cursor: pointer;
-      transition: width 0.25s, background 0.25s;
-    }
+    .slider-dots button { width: 8px; height: 8px; border-radius: 8px; border: none; background: #444; padding: 0; cursor: pointer; }
     .slider-dots button.active { width: 22px; background: var(--gold); }
-    .item-tag {
-      display: inline-block;
-      background: var(--red);
-      color: #fff;
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-      margin-bottom: 5px;
-      text-transform: uppercase;
-    }
+    .item-tag { display: inline-block; background: var(--red); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 6px; margin-bottom: 5px; text-transform: uppercase; }
     .item-tag.new { background: #16a34a; }
     .item-name { font-size: 16px; font-weight: 700; color: #fff; line-height: 1.3; }
     .item-desc { font-size: 12px; color: var(--muted); margin-top: 3px; }
     .item-price { font-size: 18px; font-weight: 900; color: var(--gold); margin-top: 6px; }
     .qty-box { display: flex; align-items: center; gap: 8px; }
-    .btn-add {
-      background: var(--gold);
-      color: #000;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 10px;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .qty-ctrl {
-      display: flex;
-      align-items: center;
-      background: #2b2b2b;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--gold);
-    }
-    .qty-ctrl button {
-      background: transparent;
-      color: var(--gold);
-      border: none;
-      width: 32px;
-      height: 34px;
-      font-size: 18px;
-      font-weight: 900;
-      cursor: pointer;
-    }
+    .btn-add { background: var(--gold); color: #000; border: none; padding: 8px 16px; border-radius: 10px; font-weight: 800; font-size: 14px; cursor: pointer; }
+    .qty-ctrl { display: flex; align-items: center; background: #2b2b2b; border-radius: 10px; overflow: hidden; border: 1px solid var(--gold); }
+    .qty-ctrl button { background: transparent; color: var(--gold); border: none; width: 32px; height: 34px; font-size: 18px; font-weight: 900; cursor: pointer; }
     .qty-ctrl span { padding: 0 8px; font-weight: 800; font-size: 15px; }
-    .cart-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #181818;
-      border-top: 2px solid var(--gold);
-      padding: 12px 16px;
-      display: none;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 90;
-    }
+    .cart-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #181818; border-top: 2px solid var(--gold); padding: 12px 16px; display: none; justify-content: space-between; align-items: center; z-index: 90; }
     .cart-bar.active { display: flex; }
     .cart-total { font-size: 17px; font-weight: 900; color: var(--gold); }
     .cart-sub { font-size: 12px; color: #ccc; }
-    .btn-checkout {
-      background: var(--green);
-      color: #fff;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.85);
-      z-index: 100;
-      overflow-y: auto;
-      padding: 16px;
-    }
+    .btn-checkout { background: var(--green); color: #fff; border: none; padding: 12px 20px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 100; overflow-y: auto; padding: 16px; }
     .modal.open { display: block; }
-    .modal-box {
-      background: #1c1c1c;
-      border: 1.5px solid var(--gold);
-      border-radius: 16px;
-      max-width: 480px;
-      margin: 20px auto;
-      padding: 18px;
-    }
+    .modal-box { background: #1c1c1c; border: 1.5px solid var(--gold); border-radius: 16px; max-width: 480px; margin: 20px auto; padding: 18px; }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .modal-header h2 { font-size: 19px; color: var(--gold); }
     .close-btn { background: #333; color: #fff; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; cursor: pointer; }
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 13px; color: #ddd; margin-bottom: 5px; font-weight: 600; }
-    .form-group input, .form-group textarea {
-      width: 100%;
-      background: #111;
-      border: 1px solid #3a3a3a;
-      color: #fff;
-      padding: 11px;
-      border-radius: 10px;
-      font-size: 14px;
-    }
-    .cod-box {
-      background: #122618;
-      border: 1.5px solid #22c55e;
-      border-radius: 12px;
-      padding: 14px;
-      margin: 14px 0;
-      text-align: center;
-    }
+    .form-group input, .form-group textarea { width: 100%; background: #111; border: 1px solid #3a3a3a; color: #fff; padding: 11px; border-radius: 10px; font-size: 14px; }
+    .cod-box { background: #122618; border: 1.5px solid #22c55e; border-radius: 12px; padding: 14px; margin: 14px 0; text-align: center; }
     .cod-title { color: #4ade80; font-weight: 800; font-size: 15px; margin-bottom: 4px; }
     .cod-note { color: #d1fae5; font-size: 12px; margin-bottom: 12px; }
     .call-btn-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
-    .call-now-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: #16a34a;
-      color: #fff;
-      text-decoration: none;
-      padding: 13px;
-      border-radius: 10px;
-      font-size: 16px;
-      font-weight: 900;
-      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
-    }
+    .call-now-btn { display: flex; align-items: center; justify-content: center; gap: 8px; background: #16a34a; color: #fff; text-decoration: none; padding: 13px; border-radius: 10px; font-size: 16px; font-weight: 900; }
     .call-now-btn.alt { background: var(--gold); color: #000; }
-    .btn-whatsapp {
-      width: 100%;
-      background: #25D366;
-      color: #000;
-      border: none;
-      padding: 14px;
-      border-radius: 12px;
-      font-size: 16px;
-      font-weight: 900;
-      cursor: pointer;
-      margin-top: 8px;
-    }
+    .btn-whatsapp { width: 100%; background: #25D366; color: #000; border: none; padding: 14px; border-radius: 12px; font-size: 16px; font-weight: 900; cursor: pointer; margin-top: 8px; }
     .confirm-screen { text-align: center; padding: 10px 0; }
-    .check-circle {
-      width: 60px; height: 60px; background: var(--green); color: #fff;
-      border-radius: 50%; display: flex; align-items: center; justify-content: center;
-      font-size: 32px; margin: 0 auto 12px; font-weight: 900;
-    }
-    .footer-contact {
-      text-align: center;
-      margin-top: 24px;
-      padding: 16px;
-      background: #171717;
-      border-radius: 14px;
-      border: 1px solid #2a2a2a;
-    }
+    .check-circle { width: 60px; height: 60px; background: var(--green); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; margin: 0 auto 12px; font-weight: 900; }
+    .footer-contact { text-align: center; margin-top: 24px; padding: 16px; background: #171717; border-radius: 14px; border: 1px solid #2a2a2a; }
     .footer-contact p { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
   </style>
   <link rel="icon" type="image/png" href="https://afhakitchens.netlify.app/logo.png" />
   <link rel="apple-touch-icon" href="https://afhakitchens.netlify.app/logo.png" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="AfHa Kitchen - Homemade with Love" />
-  <meta property="og:url" content="https://ismuthu55-ship-it.github.io/afhakitchen/" />
-  <meta property="og:image" content="https://afhakitchens.netlify.app/logo.png" />
 </head>
 <body>
   <div class="header">
@@ -328,22 +86,18 @@
       <span class="badge">⏳ Book 1 Hour Before</span>
     </div>
   </div>
-  <div class="info-strip">
-    ✅ Freshly Made • Healthy Choice • Delicious Taste<br/>
-    📸 Instagram: <b>@afha_melapalayam</b>
-  </div>
-  <!-- Top Offer Slider -->
-  <div class="offer-slider" aria-label="AfHa Kitchen offers">
+  <div class="info-strip">✅ Freshly Made • Healthy Choice • Delicious Taste<br/>📸 Instagram: <b>@afha_melapalayam</b></div>
+  <div class="offer-slider">
     <div class="slider-track" id="slider-track">
-      <div class="slide"><div class="slide-bg" style="background-image:url('https://afhakitchens.netlify.app/images/posters/combo-cheeseball-shawarma-99.jpg')"></div><img src="https://afhakitchens.netlify.app/images/posters/combo-cheeseball-shawarma-99.jpg" alt="Sat &amp; Sun Special: 3 Corn Cheese Ball + 1 Shawarma just ₹99" /></div>
-      <div class="slide"><div class="slide-bg" style="background-image:url('https://afhakitchens.netlify.app/images/posters/3-shawarma-149.jpg')"></div><img src="https://afhakitchens.netlify.app/images/posters/3-shawarma-149.jpg" alt="3 Shawarma combo ₹149" loading="lazy" /></div>
-      <div class="slide"><div class="slide-bg" style="background-image:url('https://afhakitchens.netlify.app/images/posters/fries-sandwich-momos-179.jpg')"></div><img src="https://afhakitchens.netlify.app/images/posters/fries-sandwich-momos-179.jpg" alt="Sat &amp; Sun Special: French Fries + 1 Mini Sandwich + 5 Momos ₹179" loading="lazy" /></div>
-      <div class="slide"><div class="slide-bg" style="background-image:url('https://afhakitchens.netlify.app/images/posters/cheeseball-49-shawarma-59.jpg')"></div><img src="https://afhakitchens.netlify.app/images/posters/cheeseball-49-shawarma-59.jpg" alt="5 Cheese Ball ₹49 and 1 Shawarma ₹59" loading="lazy" /></div>
-      <div class="slide"><div class="slide-bg" style="background-image:url('https://afhakitchens.netlify.app/images/posters/shawarma-momos.jpg')"></div><img src="https://afhakitchens.netlify.app/images/posters/shawarma-momos.jpg" alt="Shawarma and Chicken Momos offers" loading="lazy" /></div>
-      <div class="slide"><div class="slide-bg" style="background-image:url('https://afhakitchens.netlify.app/images/posters/rose-milk-35.jpg')"></div><img src="https://afhakitchens.netlify.app/images/posters/rose-milk-35.jpg" alt="Rose Milk ₹35" loading="lazy" /></div>
+      <div class="slide"><div class="slide-bg" style="background-image:url('https://afhakitchens.netlify.app/images/posters/combo-cheeseball-shawarma-99.jpg')"></div><img src="https://afhakitchens.netlify.app/images/posters/combo-cheeseball-shawarma-99.jpg" /></div>
+      <div class="slide"><div class="slide-bg" style="background-image:url('https://afhakitchens.netlify.app/images/posters/3-shawarma-149.jpg')"></div><img src="https://afhakitchens.netlify.app/images/posters/3-shawarma-149.jpg" loading="lazy" /></div>
+      <div class="slide"><div class="slide-bg" style="background-image:url('https://afhakitchens.netlify.app/images/posters/fries-sandwich-momos-179.jpg')"></div><img src="https://afhakitchens.netlify.app/images/posters/fries-sandwich-momos-179.jpg" loading="lazy" /></div>
+      <div class="slide"><div class="slide-bg" style="background-image:url('https://afhakitchens.netlify.app/images/posters/cheeseball-49-shawarma-59.jpg')"></div><img src="https://afhakitchens.netlify.app/images/posters/cheeseball-49-shawarma-59.jpg" loading="lazy" /></div>
+      <div class="slide"><div class="slide-bg" style="background-image:url('https://afhakitchens.netlify.app/images/posters/shawarma-momos.jpg')"></div><img src="https://afhakitchens.netlify.app/images/posters/shawarma-momos.jpg" loading="lazy" /></div>
+      <div class="slide"><div class="slide-bg" style="background-image:url('https://afhakitchens.netlify.app/images/posters/rose-milk-35.jpg')"></div><img src="https://afhakitchens.netlify.app/images/posters/rose-milk-35.jpg" loading="lazy" /></div>
     </div>
-    <button class="slider-arrow prev" onclick="slideBy(-1)" aria-label="Previous offer">‹</button>
-    <button class="slider-arrow next" onclick="slideBy(1)" aria-label="Next offer">›</button>
+    <button class="slider-arrow prev" onclick="slideBy(-1)">‹</button>
+    <button class="slider-arrow next" onclick="slideBy(1)">›</button>
     <div class="slider-dots" id="slider-dots"></div>
   </div>
   <div class="container">
@@ -353,4 +107,108 @@
     <div id="menu-list"></div>
     <div class="footer-contact">
       <p>நேரடியாக ஆர்டர் செய்ய அல்லது சந்தேகங்களுக்கு அழைக்கவும்:</p>
-      <div
+      <div class="call-btn-grid">
+        <a href="tel:+919042692355" class="call-now-btn">📞 CALL NOW: 90426 92355</a>
+        <a href="tel:+917845094328" class="call-now-btn alt">📞 CALL NOW: 78450 94328</a>
+      </div>
+    </div>
+  </div>
+  <div class="cart-bar" id="cart-bar">
+    <div><div class="cart-total" id="bar-total">₹0</div><div class="cart-sub" id="bar-count">0 Items Selected</div></div>
+    <button class="btn-checkout" onclick="openCheckout()">Order Now ➔</button>
+  </div>
+  <div class="modal" id="checkout-modal">
+    <div class="modal-box">
+      <div class="modal-header"><h2 id="modal-title">உங்கள் ஆர்டர் விவரம்</h2><button class="close-btn" onclick="closeCheckout()">✕</button></div>
+      <div id="checkout-form-view">
+        <div id="order-summary" style="background:#111; padding:10px; border-radius:10px; margin-bottom:12px; font-size:13px; line-height:1.6;"></div>
+        <div class="form-group"><label>உங்கள் பெயர் (Name) *</label><input type="text" id="cust-name" placeholder="உதாரணம்: முகமது / சுடலை" /></div>
+        <div class="form-group"><label>மொபைல் எண் (Phone Number) *</label><input type="tel" id="cust-phone" placeholder="உங்கள் 10 இலக்க போன் நம்பர்" /></div>
+        <div class="form-group"><label>டெலிவரி முகவரி (Melapalayam Address) *</label><textarea id="cust-address" rows="2" placeholder="வீட்டு எண், தெரு பெயர், அடையாளம்"></textarea></div>
+        <div class="cod-box">
+          <div class="cod-title">💵 Payment Mode: Cash on Delivery (COD)</div>
+          <div class="cod-note">ஆர்டரை உறுதிப்படுத்த கீழே உள்ள எங்கள் எண்ணிற்கு Call Now அழுத்தவும்:</div>
+          <div class="call-btn-grid">
+            <a href="tel:+919042692355" class="call-now-btn">📞 CALL NOW: 90426 92355</a>
+            <a href="tel:+917845094328" class="call-now-btn alt">📞 CALL NOW: 78450 94328</a>
+          </div>
+        </div>
+        <button class="btn-whatsapp" onclick="placeOrder()">✅ Confirm COD Order & Send WhatsApp</button>
+      </div>
+      <div id="order-success-view" class="confirm-screen" style="display:none;">
+        <div class="check-circle">✓</div>
+        <h3 style="color:#4ade80; font-size:20px; margin-bottom:6px;">ஆர்டர் பதிவு செய்யப்பட்டது!</h3>
+        <p style="font-size:13px; color:#ddd; margin-bottom:14px;">Cash on Delivery (COD) ஆர்டரை உடனடியாகத் தொடங்க கீழே உள்ள <b>CALL NOW</b> பட்டனை அழுத்தவும்:</p>
+        <div class="cod-box">
+          <div class="call-btn-grid">
+            <a href="tel:+919042692355" class="call-now-btn">📞 CALL NOW: 90426 92355</a>
+            <a href="tel:+917845094328" class="call-now-btn alt">📞 CALL NOW: 78450 94328</a>
+          </div>
+        </div>
+        <button class="btn-whatsapp" onclick="if(lastWhatsAppUrl)window.open(lastWhatsAppUrl,'_blank')">📲 WhatsApp-ல் ஆர்டர் விவரம் அனுப்பு</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const B = 'https://afhakitchens.netlify.app/images/thumbs/';
+    const MENU_ITEMS = [
+      { id: 9, c: 'combo', n: 1, tag: 'New Combo Offer', name: 'Bread Omelette + Rose Milk', desc: 'சூப்பர் பிரெட் ஆம்லெட் + குளிர்ச்சியான ரோஸ் மில்க் காம்போ', price: 69, img: B + 'rose-milk.jpg' },
+      { id: 1, c: 'combo', tag: 'Sat & Sun Special', name: '3 Corn Cheese Ball + 1 Shawarma', desc: 'சூப்பர் காம்போ ஆஃபர்', price: 99, img: B + 'combo-cheeseball-shawarma.jpg' },
+      { id: 2, c: 'combo', tag: 'Mega Combo', name: '3 Chicken Shawarma Combo', desc: '3 சுவையான ஷவர்மா காம்போ', price: 149, img: B + '3-shawarma.jpg' },
+      { id: 3, c: 'combo', tag: 'Sat & Sun Special', name: 'French Fries + 1 Mini Sandwich + 5 Momos', desc: 'முழுமையான ஸ்நாக்ஸ் காம்போ', price: 179, img: B + 'fries-sandwich-momos.jpg' },
+      { id: 10, c: 'reg', n: 1, tag: 'Today Special', name: 'Bread Omelette', desc: 'சூடான சுவையான பிரெட் ஆம்லெட்', price: 45, img: B + 'fries-sandwich-momos.jpg' },
+      { id: 4, c: 'reg', tag: 'Best Seller', name: 'Chicken Shawarma (1 Pc)', desc: 'Homemade special mayonnaise & chicken', price: 59, img: B + 'shawarma.jpg' },
+      { id: 5, c: 'reg', tag: 'Crispy', name: 'Corn Cheese Ball (5 Pcs)', desc: 'மொறுமொறுப்பான சீஸ் பால்ஸ்', price: 49, img: B + 'cheese-ball.jpg' },
+      { id: 6, c: 'reg', tag: 'Hot & Steamed', name: 'Chicken Momos (5 Pcs)', desc: 'காரசாரமான சட்னியுடன்', price: 79, img: B + 'momos-5.jpg' },
+      { id: 7, c: 'reg', tag: 'Value Pack', name: 'Chicken Momos (10 Pcs)', desc: '10 பீஸ் சிக்கன் மோமோஸ்', price: 149, img: B + 'momos-10.jpg' },
+      { id: 8, c: 'reg', tag: 'Cool & Fresh', name: 'Rose Milk', desc: 'குளிர்ச்சியான ரோஸ் மில்க்', price: 35, img: B + 'rose-milk.jpg' }
+    ];
+    let cart = {}, lastWhatsAppUrl = '';
+    function renderMenu() {
+      const cEl = document.getElementById('combos-list'), mEl = document.getElementById('menu-list');
+      cEl.innerHTML = ''; mEl.innerHTML = '';
+      MENU_ITEMS.forEach(i => {
+        const q = cart[i.id] || 0, card = document.createElement('div');
+        card.className = 'menu-card' + (i.c === 'combo' ? ' offer' : '');
+        card.innerHTML = `<img class="item-thumb" src="${i.img}" loading="lazy" /><div class="item-info"><span class="item-tag ${i.n ? 'new' : ''}">${i.tag}</span><div class="item-name">${i.name}</div><div class="item-desc">${i.desc}</div><div class="item-price">₹${i.price}</div></div><div class="qty-box">${q === 0 ? `<button class="btn-add" onclick="updateQty(${i.id},1)">+ ADD</button>` : `<div class="qty-ctrl"><button onclick="updateQty(${i.id},-1)">−</button><span>${q}</span><button onclick="updateQty(${i.id},1)">+</button></div>`}</div>`;
+        (i.c === 'combo' ? cEl : mEl).appendChild(card);
+      });
+      let tot = 0, cnt = 0;
+      Object.keys(cart).forEach(id => { const x = MENU_ITEMS.find(i => i.id == id); tot += x.price * cart[id]; cnt += cart[id]; });
+      const b = document.getElementById('cart-bar');
+      if (cnt > 0) { b.classList.add('active'); document.getElementById('bar-total').innerText = '₹' + tot; document.getElementById('bar-count').innerText = cnt + ' Item(s) • Free Delivery'; } else b.classList.remove('active');
+    }
+    function updateQty(id, d) { cart[id] = (cart[id] || 0) + d; if (cart[id] <= 0) delete cart[id]; renderMenu(); }
+    function openCheckout() {
+      let h = '', tot = 0;
+      Object.keys(cart).forEach(id => { const x = MENU_ITEMS.find(i => i.id == id), s = x.price * cart[id]; tot += s; h += `<div>• ${x.name} × ${cart[id]} = <b>₹${s}</b></div>`; });
+      h += `<div style="border-top:1px solid #333; margin-top:6px; padding-top:6px; color:#ffcc00; font-size:15px;"><b>மொத்த தொகை (COD): ₹${tot}</b></div>`;
+      document.getElementById('order-summary').innerHTML = h;
+      document.getElementById('checkout-form-view').style.display = 'block';
+      document.getElementById('order-success-view').style.display = 'none';
+      document.getElementById('checkout-modal').classList.add('open');
+    }
+    function closeCheckout() { document.getElementById('checkout-modal').classList.remove('open'); }
+    function placeOrder() {
+      const nm = document.getElementById('cust-name').value.trim(), ph = document.getElementById('cust-phone').value.trim(), ad = document.getElementById('cust-address').value.trim();
+      if (!nm || !ph || !ad) { alert('பெயர், போன் நம்பர் மற்றும் முகவரியை உள்ளிடவும்.'); return; }
+      let l = ['*🍽️ NEW ORDER - AfHa Kitchen*', '--------------------------'], tot = 0;
+      Object.keys(cart).forEach(id => { const x = MENU_ITEMS.find(i => i.id == id), s = x.price * cart[id]; tot += s; l.push(`▪️ ${x.name} x ${cart[id]} = ₹${s}`); });
+      l.push('--------------------------', `*Total Amount:* ₹${tot} (Free Delivery)`, '*Payment:* Cash on Delivery (COD)', `*Name:* ${nm}`, `*Phone:* ${ph}`, `*Address:* ${ad}`);
+      lastWhatsAppUrl = `https://wa.me/919042692355?text=${encodeURIComponent(l.join('\n'))}`;
+      document.getElementById('checkout-form-view').style.display = 'none';
+      document.getElementById('order-success-view').style.display = 'block';
+      window.open(lastWhatsAppUrl, '_blank');
+    }
+    renderMenu();
+    const track = document.getElementById('slider-track'), slides = track.querySelectorAll('.slide'), dotsEl = document.getElementById('slider-dots');
+    let slideIndex = 0, autoTimer;
+    slides.forEach((_, i) => { const d = document.createElement('button'); d.onclick = () => goToSlide(i); dotsEl.appendChild(d); });
+    function goToSlide(i) { slideIndex = (i + slides.length) % slides.length; track.scrollTo({ left: slideIndex * track.clientWidth }); updateDots(); restartAuto(); }
+    function slideBy(d) { goToSlide(slideIndex + d); }
+    function updateDots() { dotsEl.querySelectorAll('button').forEach((d, i) => d.classList.toggle('active', i === slideIndex)); }
+    function restartAuto() { clearInterval(autoTimer); autoTimer = setInterval(() => goToSlide(slideIndex + 1), 4000); }
+    updateDots(); restartAuto();
+  </script>
+</body>
+</html>
