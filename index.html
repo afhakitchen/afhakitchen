@@ -19,7 +19,6 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 95px; }
-    /* Header */
     .header {
       background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
       padding: 18px 16px;
@@ -43,7 +42,6 @@
       font-weight: 600;
     }
     .badge.highlight { background: var(--gold); color: #000; border-color: var(--gold); }
-    /* Info Strip */
     .info-strip {
       background: #1e1600;
       border-bottom: 1px solid #4d3900;
@@ -53,7 +51,6 @@
       padding: 8px 12px;
       line-height: 1.4;
     }
-    /* Section */
     .container { max-width: 540px; margin: 0 auto; padding: 14px; }
     .section-title {
       font-size: 17px;
@@ -64,7 +61,6 @@
       align-items: center;
       gap: 6px;
     }
-    /* Menu Card */
     .menu-card {
       background: var(--card);
       border: 1px solid #2e2e2e;
@@ -89,7 +85,6 @@
     .menu-card.offer .item-thumb { border-color: var(--gold); }
     .item-info { flex: 1; min-width: 0; }
     @media (max-width: 380px) { .item-thumb { width: 60px; height: 60px; } .menu-card { gap: 10px; } }
-    /* Offer Slider */
     .offer-slider {
       position: relative;
       max-width: 540px;
@@ -173,7 +168,6 @@
     .item-name { font-size: 16px; font-weight: 700; color: #fff; line-height: 1.3; }
     .item-desc { font-size: 12px; color: var(--muted); margin-top: 3px; }
     .item-price { font-size: 18px; font-weight: 900; color: var(--gold); margin-top: 6px; }
-    /* Qty Controls */
     .qty-box { display: flex; align-items: center; gap: 8px; }
     .btn-add {
       background: var(--gold);
@@ -204,7 +198,6 @@
       cursor: pointer;
     }
     .qty-ctrl span { padding: 0 8px; font-weight: 800; font-size: 15px; }
-    /* Bottom Bar */
     .cart-bar {
       position: fixed;
       bottom: 0;
@@ -231,7 +224,6 @@
       font-weight: 800;
       cursor: pointer;
     }
-    /* Modal */
     .modal {
       display: none;
       position: fixed;
@@ -264,7 +256,6 @@
       border-radius: 10px;
       font-size: 14px;
     }
-    /* COD Call Now Box */
     .cod-box {
       background: #122618;
       border: 1.5px solid #22c55e;
@@ -303,7 +294,6 @@
       cursor: pointer;
       margin-top: 8px;
     }
-    /* Confirmation Screen */
     .confirm-screen { text-align: center; padding: 10px 0; }
     .check-circle {
       width: 60px; height: 60px; background: var(--green); color: #fff;
@@ -320,18 +310,16 @@
     }
     .footer-contact p { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
   </style>
-  <link rel="icon" type="image/png" href="https://agent-6b1d591b871144a7154994ad--afhakitchens.netlify.app/logo.png" />
-  <link rel="apple-touch-icon" href="https://agent-6b1d591b871144a7154994ad--afhakitchens.netlify.app/logo.png" />
+  <link rel="icon" type="image/png" href="https://afhakitchens.netlify.app/logo.png" />
+  <link rel="apple-touch-icon" href="https://afhakitchens.netlify.app/logo.png" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="AfHa Kitchen - Homemade with Love" />
   <meta property="og:url" content="https://ismuthu55-ship-it.github.io/afhakitchen/" />
-  <meta property="og:image" content="https://agent-6b1d591b871144a7154994ad--afhakitchens.netlify.app/logo.png" />
-  <meta property="og:image:width" content="512" />
-  <meta property="og:image:height" content="512" />
+  <meta property="og:image" content="https://afhakitchens.netlify.app/logo.png" />
 </head>
 <body>
   <div class="header">
-    <img src="https://agent-6b1d591b871144a7154994ad--afhakitchens.netlify.app/logo.png" alt="AfHa Kitchen logo" width="72" height="72" style="display:block;margin:0 auto 6px;border-radius:50%" />
+    <img src="https://afhakitchens.netlify.app/logo.png" alt="AfHa Kitchen" width="72" height="72" style="display:block;margin:0 auto 6px;border-radius:50%" onerror="this.style.display='none'" />
     <div class="brand-title">AfHa <span>Kitchen</span></div>
     <div class="tagline">❤️ Homemade with Love • Melapalayam</div>
     <div class="badges">
@@ -347,12 +335,12 @@
   <!-- Top Offer Slider -->
   <div class="offer-slider" aria-label="AfHa Kitchen offers">
     <div class="slider-track" id="slider-track">
-      <div class="slide"><div class="slide-bg" style="background-image:url('https://agent-6b1d591b871144a7154994ad--afhakitchens.netlify.app/images/posters/combo-cheeseball-shawarma-99.jpg')"></div><img src="https://agent-6b1d591b871144a7154994ad--afhakitchens.netlify.app/images/posters/combo-cheeseball-shawarma-99.jpg" alt="Sat &amp; Sun Special: 3 Corn Cheese Ball + 1 Shawarma just ₹99" /></div>
-      <div class="slide"><div class="slide-bg" style="background-image:url('https://agent-6b1d591b871144a7154994ad--afhakitchens.netlify.app/images/posters/3-shawarma-149.jpg')"></div><img src="https://agent-6b1d591b871144a7154994ad--afhakitchens.netlify.app/images/posters/3-shawarma-149.jpg" alt="3 Shawarma combo ₹149" loading="lazy" /></div>
-      <div class="slide"><div class="slide-bg" style="background-image:url('https://agent-6b1d591b871144a7154994ad--afhakitchens.netlify.app/images/posters/fries-sandwich-momos-179.jpg')"></div><img src="https://agent-6b1d591b871144a7154994ad--afhakitchens.netlify.app/images/posters/fries-sandwich-momos-179.jpg" alt="Sat &amp; Sun Special: French Fries + 1 Mini Sandwich + 5 Momos ₹179" loading="lazy" /></div>
-      <div class="slide"><div class="slide-bg" style="background-image:url('https://agent-6b1d591b871144a7154994ad--afhakitchens.netlify.app/images/posters/cheeseball-49-shawarma-59.jpg')"></div><img src="https://agent-6b1d591b871144a7154994ad--afhakitchens.netlify.app/images/posters/cheeseball-49-shawarma-59.jpg" alt="5 Cheese Ball ₹49 and 1 Shawarma ₹59" loading="lazy" /></div>
-      <div class="slide"><div class="slide-bg" style="background-image:url('https://agent-6b1d591b871144a7154994ad--afhakitchens.netlify.app/images/posters/shawarma-momos.jpg')"></div><img src="https://agent-6b1d591b871144a7154994ad--afhakitchens.netlify.app/images/posters/shawarma-momos.jpg" alt="Shawarma and Chicken Momos offers" loading="lazy" /></div>
-      <div class="slide"><div class="slide-bg" style="background-image:url('https://agent-6b1d591b871144a7154994ad--afhakitchens.netlify.app/images/posters/rose-milk-35.jpg')"></div><img src="https://agent-6b1d591b871144a7154994ad--afhakitchens.netlify.app/images/posters/rose-milk-35.jpg" alt="Rose Milk ₹35" loading="lazy" /></div>
+      <div class="slide"><div class="slide-bg" style="background-image:url('https://afhakitchens.netlify.app/images/posters/combo-cheeseball-shawarma-99.jpg')"></div><img src="https://afhakitchens.netlify.app/images/posters/combo-cheeseball-shawarma-99.jpg" alt="Sat &amp; Sun Special: 3 Corn Cheese Ball + 1 Shawarma just ₹99" /></div>
+      <div class="slide"><div class="slide-bg" style="background-image:url('https://afhakitchens.netlify.app/images/posters/3-shawarma-149.jpg')"></div><img src="https://afhakitchens.netlify.app/images/posters/3-shawarma-149.jpg" alt="3 Shawarma combo ₹149" loading="lazy" /></div>
+      <div class="slide"><div class="slide-bg" style="background-image:url('https://afhakitchens.netlify.app/images/posters/fries-sandwich-momos-179.jpg')"></div><img src="https://afhakitchens.netlify.app/images/posters/fries-sandwich-momos-179.jpg" alt="Sat &amp; Sun Special: French Fries + 1 Mini Sandwich + 5 Momos ₹179" loading="lazy" /></div>
+      <div class="slide"><div class="slide-bg" style="background-image:url('https://afhakitchens.netlify.app/images/posters/cheeseball-49-shawarma-59.jpg')"></div><img src="https://afhakitchens.netlify.app/images/posters/cheeseball-49-shawarma-59.jpg" alt="5 Cheese Ball ₹49 and 1 Shawarma ₹59" loading="lazy" /></div>
+      <div class="slide"><div class="slide-bg" style="background-image:url('https://afhakitchens.netlify.app/images/posters/shawarma-momos.jpg')"></div><img src="https://afhakitchens.netlify.app/images/posters/shawarma-momos.jpg" alt="Shawarma and Chicken Momos offers" loading="lazy" /></div>
+      <div class="slide"><div class="slide-bg" style="background-image:url('https://afhakitchens.netlify.app/images/posters/rose-milk-35.jpg')"></div><img src="https://afhakitchens.netlify.app/images/posters/rose-milk-35.jpg" alt="Rose Milk ₹35" loading="lazy" /></div>
     </div>
     <button class="slider-arrow prev" onclick="slideBy(-1)" aria-label="Previous offer">‹</button>
     <button class="slider-arrow next" onclick="slideBy(1)" aria-label="Next offer">›</button>
@@ -365,226 +353,4 @@
     <div id="menu-list"></div>
     <div class="footer-contact">
       <p>நேரடியாக ஆர்டர் செய்ய அல்லது சந்தேகங்களுக்கு அழைக்கவும்:</p>
-      <div class="call-btn-grid">
-        <a href="tel:+919042692355" class="call-now-btn">📞 CALL NOW: 90426 92355</a>
-        <a href="tel:+917845094328" class="call-now-btn alt">📞 CALL NOW: 78450 94328</a>
-      </div>
-    </div>
-  </div>
-  <!-- Bottom Cart Bar -->
-  <div class="cart-bar" id="cart-bar">
-    <div>
-      <div class="cart-total" id="bar-total">₹0</div>
-      <div class="cart-sub" id="bar-count">0 Items Selected</div>
-    </div>
-    <button class="btn-checkout" onclick="openCheckout()">Order Now ➔</button>
-  </div>
-  <!-- Checkout & Confirmation Modal -->
-  <div class="modal" id="checkout-modal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2 id="modal-title">உங்கள் ஆர்டர் விவரம்</h2>
-        <button class="close-btn" onclick="closeCheckout()">✕</button>
-      </div>
-      <div id="checkout-form-view">
-        <div id="order-summary" style="background:#111; padding:10px; border-radius:10px; margin-bottom:12px; font-size:13px; line-height:1.6;"></div>
-        <div class="form-group">
-          <label>உங்கள் பெயர் (Name) *</label>
-          <input type="text" id="cust-name" placeholder="உதாரணம்: முகமது / சுடலை" />
-        </div>
-        <div class="form-group">
-          <label>மொபைல் எண் (Phone Number) *</label>
-          <input type="tel" id="cust-phone" placeholder="உங்கள் 10 இலக்க போன் நம்பர்" />
-        </div>
-        <div class="form-group">
-          <label>டெலிவரி முகவரி (Melapalayam Address) *</label>
-          <textarea id="cust-address" rows="2" placeholder="வீட்டு எண், தெரு பெயர், அடையாளம் (Landmark)"></textarea>
-        </div>
-        <!-- Payment Mode: Cash on Delivery -->
-        <div class="cod-box">
-          <div class="cod-title">💵 Payment Mode: Cash on Delivery (COD)</div>
-          <div class="cod-note">ஆர்டரை உறுதிப்படுத்த கீழே உள்ள எங்கள் எண்ணிற்கு Call Now அழுத்தித் தொடர்பு கொள்ளவும்:</div>
-          <div class="call-btn-grid">
-            <a href="tel:+919042692355" class="call-now-btn">📞 CALL NOW: 90426 92355</a>
-            <a href="tel:+917845094328" class="call-now-btn alt">📞 CALL NOW: 78450 94328</a>
-          </div>
-        </div>
-        <button class="btn-whatsapp" onclick="placeOrder()">✅ Confirm COD Order & Send WhatsApp</button>
-      </div>
-      <!-- Post-Order Confirmation View -->
-      <div id="order-success-view" class="confirm-screen" style="display:none;">
-        <div class="check-circle">✓</div>
-        <h3 style="color:#4ade80; font-size:20px; margin-bottom:6px;">ஆர்டர் பதிவு செய்யப்பட்டது!</h3>
-        <p style="font-size:13px; color:#ddd; margin-bottom:14px;">Cash on Delivery (COD) ஆர்டரை உடனடியாகத் தொடங்க கீழே உள்ள <b>CALL NOW</b> பட்டனை அழுத்தி எங்களை அழைக்கவும்:</p>
-        <div class="cod-box">
-          <div class="cod-title">AfHa Kitchen Contact Numbers</div>
-          <div class="call-btn-grid" style="margin-top:10px;">
-            <a href="tel:+919042692355" class="call-now-btn">📞 CALL NOW: 90426 92355</a>
-            <a href="tel:+917845094328" class="call-now-btn alt">📞 CALL NOW: 78450 94328</a>
-          </div>
-        </div>
-        <button class="btn-whatsapp" onclick="sendWhatsAppAgain()">📲 WhatsApp-ல் ஆர்டர் விவரம் அனுப்பு</button>
-      </div>
-    </div>
-  </div>
-  <script>
-    const BASE = 'https://agent-6b1d591b871144a7154994ad--afhakitchens.netlify.app/';
-    const MENU_ITEMS = [
-      { id: 9, category: 'combo', isNew: true, tag: 'New Combo Offer', name: 'Bread Omelette + Rose Milk', desc: 'சூப்பர் பிரெட் ஆம்லெட் + குளிர்ச்சியான ரோஸ் மில்க் காம்போ', price: 69, img: BASE + 'images/thumbs/rose-milk.jpg' },
-      { id: 1, category: 'combo', tag: 'Sat & Sun Special', name: '3 Corn Cheese Ball + 1 Shawarma', desc: 'சூப்பர் காம்போ ஆஃபர்', price: 99, img: BASE + 'images/thumbs/combo-cheeseball-shawarma.jpg' },
-      { id: 2, category: 'combo', tag: 'Mega Combo', name: '3 Chicken Shawarma Combo', desc: '3 சுவையான ஷவர்மா காம்போ', price: 149, img: BASE + 'images/thumbs/3-shawarma.jpg' },
-      { id: 3, category: 'combo', tag: 'Sat & Sun Special', name: 'French Fries + 1 Mini Sandwich + 5 Momos', desc: 'முழுமையான ஸ்நாக்ஸ் காம்போ', price: 179, img: BASE + 'images/thumbs/fries-sandwich-momos.jpg' },
-      { id: 10, category: 'regular', isNew: true, tag: 'Today Special', name: 'Bread Omelette', desc: 'சூடான சுவையான பிரெட் ஆம்லெட்', price: 45, img: BASE + 'images/thumbs/fries-sandwich-momos.jpg' },
-      { id: 4, category: 'regular', tag: 'Best Seller', name: 'Chicken Shawarma (1 Pc)', desc: 'Homemade special mayonnaise & chicken', price: 59, img: BASE + 'images/thumbs/shawarma.jpg' },
-      { id: 5, category: 'regular', tag: 'Crispy', name: 'Corn Cheese Ball (5 Pcs)', desc: 'மொறுமொறுப்பான சீஸ் பால்ஸ்', price: 49, img: BASE + 'images/thumbs/cheese-ball.jpg' },
-      { id: 6, category: 'regular', tag: 'Hot & Steamed', name: 'Chicken Momos (5 Pcs)', desc: 'காரசாரமான சட்னியுடன்', price: 79, img: BASE + 'images/thumbs/momos-5.jpg' },
-      { id: 7, category: 'regular', tag: 'Value Pack', name: 'Chicken Momos (10 Pcs)', desc: '10 பீஸ் சிக்கன் மோமோஸ்', price: 149, img: BASE + 'images/thumbs/momos-10.jpg' },
-      { id: 8, category: 'regular', tag: 'Cool & Fresh', name: 'Rose Milk', desc: 'குளிர்ச்சியான ரோஸ் மில்க்', price: 35, img: BASE + 'images/thumbs/rose-milk.jpg' }
-    ];
-    let cart = {};
-    let lastWhatsAppUrl = '';
-    function renderMenu() {
-      const combosEl = document.getElementById('combos-list');
-      const menuEl = document.getElementById('menu-list');
-      combosEl.innerHTML = '';
-      menuEl.innerHTML = '';
-      MENU_ITEMS.forEach(item => {
-        const qty = cart[item.id] || 0;
-        const card = document.createElement('div');
-        card.className = 'menu-card' + (item.category === 'combo' ? ' offer' : '');
-        card.innerHTML = `
-          <img class="item-thumb" src="${item.img}" alt="${item.name}" loading="lazy" />
-          <div class="item-info">
-            <span class="item-tag ${item.isNew ? 'new' : ''}">${item.tag}</span>
-            <div class="item-name">${item.name}</div>
-            <div class="item-desc">${item.desc}</div>
-            <div class="item-price">₹${item.price}</div>
-          </div>
-          <div class="qty-box">
-            ${qty === 0 
-              ? `<button class="btn-add" onclick="updateQty(${item.id}, 1)">+ ADD</button>`
-              : `<div class="qty-ctrl">
-                   <button onclick="updateQty(${item.id}, -1)">−</button>
-                   <span>${qty}</span>
-                   <button onclick="updateQty(${item.id}, 1)">+</button>
-                 </div>`
-            }
-          </div>
-        `;
-        if (item.category === 'combo') combosEl.appendChild(card);
-        else menuEl.appendChild(card);
-      });
-      updateBar();
-    }
-    function updateQty(id, delta) {
-      cart[id] = (cart[id] || 0) + delta;
-      if (cart[id] <= 0) delete cart[id];
-      renderMenu();
-    }
-    function updateBar() {
-      let total = 0, count = 0;
-      Object.keys(cart).forEach(id => {
-        const item = MENU_ITEMS.find(i => i.id == id);
-        total += item.price * cart[id];
-        count += cart[id];
-      });
-      const bar = document.getElementById('cart-bar');
-      if (count > 0) {
-        bar.classList.add('active');
-        document.getElementById('bar-total').innerText = '₹' + total;
-        document.getElementById('bar-count').innerText = count + ' Item(s) • Free Delivery';
-      } else {
-        bar.classList.remove('active');
-      }
-    }
-    function openCheckout() {
-      let html = '';
-      let total = 0;
-      Object.keys(cart).forEach(id => {
-        const item = MENU_ITEMS.find(i => i.id == id);
-        const sub = item.price * cart[id];
-        total += sub;
-        html += `<div>• ${item.name} × ${cart[id]} = <b>₹${sub}</b></div>`;
-      });
-      html += `<div style="border-top:1px solid #333; margin-top:6px; padding-top:6px; color:#ffcc00; font-size:15px;"><b>மொத்த தொகை (COD): ₹${total}</b> (Free Delivery)</div>`;
-      document.getElementById('order-summary').innerHTML = html;
-      document.getElementById('checkout-form-view').style.display = 'block';
-      document.getElementById('order-success-view').style.display = 'none';
-      document.getElementById('modal-title').innerText = 'Cash on Delivery (COD) ஆர்டர்';
-      document.getElementById('checkout-modal').classList.add('open');
-    }
-    function closeCheckout() {
-      document.getElementById('checkout-modal').classList.remove('open');
-    }
-    function placeOrder() {
-      const name = document.getElementById('cust-name').value.trim();
-      const phone = document.getElementById('cust-phone').value.trim();
-      const address = document.getElementById('cust-address').value.trim();
-      if (!name || !phone || !address) {
-        alert('தயவுசெய்து உங்கள் பெயர், போன் நம்பர் மற்றும் முகவரியை உள்ளிடவும்.');
-        return;
-      }
-      let lines = ['*🍽️ NEW ORDER - AfHa Kitchen*', '--------------------------'];
-      let total = 0;
-      Object.keys(cart).forEach(id => {
-        const item = MENU_ITEMS.find(i => i.id == id);
-        const sub = item.price * cart[id];
-        total += sub;
-        lines.push(`▪️ ${item.name} x ${cart[id]} = ₹${sub}`);
-      });
-      lines.push('--------------------------');
-      lines.push(`*Total Amount:* ₹${total} (Free Delivery)`);
-      lines.push(`*Payment:* Cash on Delivery (COD)`);
-      lines.push(`*Name:* ${name}`);
-      lines.push(`*Phone:* ${phone}`);
-      lines.push(`*Address:* ${address}`);
-      const msg = encodeURIComponent(lines.join('\n'));
-      lastWhatsAppUrl = `https://wa.me/919042692355?text=${msg}`;
-      document.getElementById('checkout-form-view').style.display = 'none';
-      document.getElementById('order-success-view').style.display = 'block';
-      document.getElementById('modal-title').innerText = 'Order Confirmed!';
-      window.open(lastWhatsAppUrl, '_blank');
-    }
-    function sendWhatsAppAgain() {
-      if (lastWhatsAppUrl) window.open(lastWhatsAppUrl, '_blank');
-    }
-    renderMenu();
-    // Offer slider
-    const track = document.getElementById('slider-track');
-    const slides = track.querySelectorAll('.slide');
-    const dotsEl = document.getElementById('slider-dots');
-    let slideIndex = 0;
-    let autoTimer;
-    slides.forEach((_, i) => {
-      const dot = document.createElement('button');
-      dot.setAttribute('aria-label', 'Show offer ' + (i + 1));
-      dot.onclick = () => goToSlide(i);
-      dotsEl.appendChild(dot);
-    });
-    function goToSlide(i) {
-      slideIndex = (i + slides.length) % slides.length;
-      track.scrollTo({ left: slideIndex * track.clientWidth });
-      updateDots();
-      restartAuto();
-    }
-    function slideBy(delta) { goToSlide(slideIndex + delta); }
-    function updateDots() {
-      dotsEl.querySelectorAll('button').forEach((d, i) => d.classList.toggle('active', i === slideIndex));
-    }
-    let scrollTimer;
-    track.addEventListener('scroll', () => {
-      clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(() => {
-        const i = Math.round(track.scrollLeft / track.clientWidth);
-        if (i !== slideIndex) { slideIndex = i; updateDots(); restartAuto(); }
-      }, 120);
-    }, { passive: true });
-    function restartAuto() {
-      clearInterval(autoTimer);
-      autoTimer = setInterval(() => goToSlide(slideIndex + 1), 4000);
-    }
-    updateDots();
-    restartAuto();
-  </script>
-</body>
-</html>
+      <div
