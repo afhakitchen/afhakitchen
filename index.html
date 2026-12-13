@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#111111" />
   <title>AfHa Kitchen - Melapalayam | Homemade with Love</title>
-  <link rel="icon" type="image/png" href="1000383449.png" />
-  <link rel="apple-touch-icon" href="1000383449.png" />
   <style>
     :root { --bg: #0f0f0f; --card: #1c1c1c; --gold: #ffcc00; --red: #e52521; --green: #16a34a; --text: #ffffff; --muted: #b3b3b3; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
@@ -23,7 +21,7 @@
     .section-title { font-size: 17px; font-weight: 800; color: var(--gold); margin: 14px 0 10px; display: flex; align-items: center; gap: 6px; }
     .menu-card { background: var(--card); border: 1px solid #2e2e2e; border-radius: 14px; padding: 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .menu-card.offer { border: 1.5px solid var(--gold); background: linear-gradient(145deg, #241e08, #1a1a1a); }
-    .item-thumb { width: 76px; height: 76px; flex-shrink: 0; border-radius: 12px; object-fit: cover; background: #2a2a2a; border: 1px solid #333; }
+    .item-thumb { width: 78px; height: 78px; flex-shrink: 0; border-radius: 12px; object-fit: cover; background: #2a2a2a; border: 1px solid #333; }
     .menu-card.offer .item-thumb { border-color: var(--gold); }
     .item-info { flex: 1; min-width: 0; }
     .offer-slider { position: relative; max-width: 540px; margin: 14px auto 0; padding: 0 14px; }
@@ -76,7 +74,6 @@
 </head>
 <body>
   <div class="header">
-    <img src="1000383449.png" alt="AfHa Kitchen Logo" width="76" height="76" style="display:block;margin:0 auto 6px;border-radius:50%;border:2px solid #ffcc00" />
     <div class="brand-title">AfHa <span>Kitchen</span></div>
     <div class="tagline">❤️ Homemade with Love • Melapalayam</div>
     <div class="badges">
@@ -87,17 +84,16 @@
   </div>
   <div class="info-strip">✅ Freshly Made • Healthy Choice • Delicious Taste<br/>📸 Instagram: <b>@afha_melapalayam</b></div>
 
-  <!-- Top Offer Slider with Your Original Posters -->
+  <!-- Top Offer Slider with Your Uploaded GitHub Posters -->
   <div class="offer-slider">
     <div class="slider-track" id="slider-track">
-      <div class="slide"><img src="1000383715.png" alt="Bread Omelette + Rose Milk ₹69" /></div>
-      <div class="slide"><img src="1000383716.png" alt="Bread Omelette ₹45" loading="lazy" /></div>
-      <div class="slide"><img src="1000383379.png" alt="3 Corn Cheese Ball + 1 Shawarma ₹99" loading="lazy" /></div>
-      <div class="slide"><img src="1000383376.png" alt="3 Shawarma ₹149" loading="lazy" /></div>
-      <div class="slide"><img src="1000383378.jpg" alt="French Fries + Mini Sandwich + 5 Momos ₹179" loading="lazy" /></div>
-      <div class="slide"><img src="1000383351.jpg" alt="5 Cheese Ball ₹49 & 1 Shawarma ₹59" loading="lazy" /></div>
-      <div class="slide"><img src="1000383392.png" alt="Shawarma & Chicken Momos" loading="lazy" /></div>
-      <div class="slide"><img src="1000383394.png" alt="Rose Milk ₹35" loading="lazy" /></div>
+      <div class="slide"><img src="file_0000000043dc821196f3ed3459e008e2.png" alt="Bread Omelette ₹45" /></div>
+      <div class="slide"><img src="file_000000009bc882119b8619e56189bc1e.png" alt="3 Corn Cheese Ball + 1 Shawarma ₹99" loading="lazy" /></div>
+      <div class="slide"><img src="file_00000000240882118b767a2a9d2ae507.png" alt="3 Shawarma ₹149" loading="lazy" /></div>
+      <div class="slide"><img src="file_000000002e188211b2d2aea683cc302f.png" alt="French Fries + 1 Mini Sandwich + 5 Momos ₹179" loading="lazy" /></div>
+      <div class="slide"><img src="file_0000000012d482119ca21dbb04249962.png" alt="5 Cheese Ball ₹49 & 1 Shawarma ₹59" loading="lazy" /></div>
+      <div class="slide"><img src="file_000000004d608211b3fa344e470e04e1.png" alt="Shawarma & Chicken Momos" loading="lazy" /></div>
+      <div class="slide"><img src="file_00000000513c82118424a037c058aa0d.png" alt="Rose Milk ₹35" loading="lazy" /></div>
     </div>
     <button class="slider-arrow prev" onclick="slideBy(-1)">‹</button>
     <button class="slider-arrow next" onclick="slideBy(1)">›</button>
@@ -158,16 +154,16 @@
 
   <script>
     const MENU_ITEMS = [
-      { id: 9, c: 'combo', n: 1, tag: 'New Combo Offer', name: 'Bread Omelette + Rose Milk', desc: 'சூப்பர் பிரெட் ஆம்லெட் + குளிர்ச்சியான ரோஸ் மில்க் காம்போ', price: 69, img: '1000383715.png' },
-      { id: 1, c: 'combo', tag: 'Sat & Sun Special', name: '3 Corn Cheese Ball + 1 Shawarma', desc: 'சூப்பர் காம்போ ஆஃபர்', price: 99, img: '1000383379.png' },
-      { id: 2, c: 'combo', tag: 'Mega Combo', name: '3 Chicken Shawarma Combo', desc: '3 சுவையான ஷவர்மா காம்போ', price: 149, img: '1000383380.jpg' },
-      { id: 3, c: 'combo', tag: 'Sat & Sun Special', name: 'French Fries + 1 Mini Sandwich + 5 Momos', desc: 'முழுமையான ஸ்நாக்ஸ் காம்போ', price: 179, img: '1000383378.jpg' },
-      { id: 10, c: 'reg', n: 1, tag: 'Today Special', name: 'Bread Omelette', desc: 'சூடான சுவையான பிரெட் ஆம்லெட்', price: 45, img: '1000383716.png' },
-      { id: 4, c: 'reg', tag: 'Best Seller', name: 'Chicken Shawarma (1 Pc)', desc: 'Homemade special mayonnaise & chicken', price: 59, img: '1000383351.jpg' },
-      { id: 5, c: 'reg', tag: 'Crispy', name: 'Corn Cheese Ball (5 Pcs)', desc: 'மொறுமொறுப்பான சீஸ் பால்ஸ்', price: 49, img: '1000383351.jpg' },
-      { id: 6, c: 'reg', tag: 'Hot & Steamed', name: 'Chicken Momos (5 Pcs)', desc: 'காரசாரமான சட்னியுடன்', price: 79, img: '1000383392.png' },
-      { id: 7, c: 'reg', tag: 'Value Pack', name: 'Chicken Momos (10 Pcs)', desc: '10 பீஸ் சிக்கன் மோமோஸ்', price: 149, img: '1000383392.png' },
-      { id: 8, c: 'reg', tag: 'Cool & Fresh', name: 'Rose Milk', desc: 'குளிர்ச்சியான ரோஸ் மில்க்', price: 35, img: '1000383394.png' }
+      { id: 9, c: 'combo', n: 1, tag: 'New Combo Offer', name: 'Bread Omelette + Rose Milk', desc: 'சூப்பர் பிரெட் ஆம்லெட் + குளிர்ச்சியான ரோஸ் மில்க் காம்போ', price: 69, img: 'file_0000000043dc821196f3ed3459e008e2.png' },
+      { id: 1, c: 'combo', tag: 'Sat & Sun Special', name: '3 Corn Cheese Ball + 1 Shawarma', desc: 'சூப்பர் காம்போ ஆஃபர்', price: 99, img: 'file_000000009bc882119b8619e56189bc1e.png' },
+      { id: 2, c: 'combo', tag: 'Mega Combo', name: '3 Chicken Shawarma Combo', desc: '3 சுவையான ஷவர்மா காம்போ', price: 149, img: 'file_00000000240882118b767a2a9d2ae507.png' },
+      { id: 3, c: 'combo', tag: 'Sat & Sun Special', name: 'French Fries + 1 Mini Sandwich + 5 Momos', desc: 'முழுமையான ஸ்நாக்ஸ் காம்போ', price: 179, img: 'file_000000002e188211b2d2aea683cc302f.png' },
+      { id: 10, c: 'reg', n: 1, tag: 'Today Special', name: 'Bread Omelette', desc: 'சூடான சுவையான பிரெட் ஆம்லெட்', price: 45, img: 'file_0000000043dc821196f3ed3459e008e2.png' },
+      { id: 4, c: 'reg', tag: 'Best Seller', name: 'Chicken Shawarma (1 Pc)', desc: 'Homemade special mayonnaise & chicken', price: 59, img: 'file_0000000012d482119ca21dbb04249962.png' },
+      { id: 5, c: 'reg', tag: 'Crispy', name: 'Corn Cheese Ball (5 Pcs)', desc: 'மொறுமொறுப்பான சீஸ் பால்ஸ்', price: 49, img: 'file_000000005a708211badd8e411799edc5.png' },
+      { id: 6, c: 'reg', tag: 'Hot & Steamed', name: 'Chicken Momos (5 Pcs)', desc: 'காரசாரமான சட்னியுடன்', price: 79, img: 'file_000000004d608211b3fa344e470e04e1.png' },
+      { id: 7, c: 'reg', tag: 'Value Pack', name: 'Chicken Momos (10 Pcs)', desc: '10 பீஸ் சிக்கன் மோமோஸ்', price: 149, img: 'file_000000004d608211b3fa344e470e04e1.png' },
+      { id: 8, c: 'reg', tag: 'Cool & Fresh', name: 'Rose Milk', desc: 'குளிர்ச்சியான ரோஸ் மில்க்', price: 35, img: 'file_00000000513c82118424a037c058aa0d.png' }
     ];
     let cart = {}, lastWhatsAppUrl = '';
     function renderMenu() {
