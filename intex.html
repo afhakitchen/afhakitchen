@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#111111" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>AfHa Kitchen - Melapalayam | Homemade with Love</title>
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --card: #1c1c1c;
+      --gold: #ffcc00;
+      --red: #e52521;
+      --green: #16a34a;
+      --text: #ffffff;
+      --muted: #b3b3b3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 95px; }
+    
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+      padding: 16px 14px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand-title { font-size: 26px; font-weight: 900; color: var(--gold); letter-spacing: 0.5px; }
+    .brand-title span { color: #ffffff; }
+    .tagline { font-size: 13px; color: #ff6b6b; font-weight: 600; margin-top: 2px; }
+    .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; }
+    .badge {
+      background: #262626;
+      border: 1px solid #3d3d3d;
+      color: #f5f5f5;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+    .badge.highlight { background: var(--gold); color: #000; border-color: var(--gold); }
+
+    /* Info Strip */
+    .info-strip {
+      background: #1e1600;
+      border-bottom: 1px solid #4d3900;
+      color: #ffd633;
+      font-size: 12px;
+      text-align: center;
+      padding: 8px 12px;
+      line-height: 1.4;
+    }
+
+    /* Container */
+    .container { max-width: 540px; margin: 0 auto; padding: 14px; }
+    .section-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 16px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Menu Card with Photo */
+    .menu-card {
+      background: var(--card);
+      border: 1px solid #2e2e2e;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .menu-card.offer { border: 1.5px solid var(--gold); background: linear-gradient(145deg, #241e08, #1a1a1a); }
+    
+    .food-img {
+      width: 82px;
+      height: 82px;
+      border-radius: 12px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1.5px solid #383838;
+      background: #2a2a2a;
+    }
+    .menu-card.offer .food-img { border-color: var(--gold); }
+
+    .item-info { flex: 1; min-width: 0; }
+    .item-tag {
+      display: inline-block;
+      background: var(--red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .item-tag.new { background: #16a34a; }
+    .item-name { font-size: 15px; font-weight: 700; color: #fff; line-height: 1.25; }
+    .item-desc { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.3; }
+    .item-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .item-price { font-size: 18px; font-weight: 900; color: var(--gold); }
+
+    /* Qty Controls */
+    .qty-box { display: flex; align-items: center; flex-shrink: 0; }
+    .btn-add {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .qty-ctrl {
+      display: flex;
+      align-items: center;
+      background: #2b2b2b;
+      border-radius: 9px;
+      overflow: hidden;
+      border: 1px solid var(--gold);
+    }
+    .qty-ctrl button {
+      background: transparent;
+      color: var(--gold);
+      border: none;
+      width: 28px;
+      height: 30px;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .qty-ctrl span { padding: 0 7px; font-weight: 800; font-size: 14px; }
+
+    /* Bottom Bar */
+    .cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #181818;
+      border-top: 2px solid var(--gold);
+      padding: 12px 16px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 90;
+    }
+    .cart-bar.active { display: flex; }
+    .cart-total { font-size: 17px; font-weight: 900; color: var(--gold); }
+    .cart-sub { font-size: 12px; color: #ccc; }
+    .btn-checkout {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      z-index: 100;
+      overflow-y: auto;
+      padding: 16px;
+    }
+    .modal.open { display: block; }
+    .modal-box {
+      background: #1c1c1c;
+      border: 1.5px solid var(--gold);
+      border-radius: 16px;
+      max-width: 480px;
+      margin: 20px auto;
+      padding: 18px;
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-header h2 { font-size: 19px; color: var(--gold); }
+    .close-btn { background: #333; color: #fff; border: none; width: 32px; height: 32px; border-radius: 50%; font-size: 18px; cursor: pointer; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 13px; color: #ddd; margin-bottom: 5px; font-weight: 600; }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      background: #111;
+      border: 1px solid #3a3a3a;
+      color: #fff;
+      padding: 11px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    /* COD Call Now Box */
+    .cod-box {
+      background: #122618;
+      border: 1.5px solid #22c55e;
+      border-radius: 12px;
+      padding: 14px;
+      margin: 14px 0;
+      text-align: center;
+    }
+    .cod-title { color: #4ade80; font-weight: 800; font-size: 15px; margin-bottom: 4px; }
+    .cod-note { color: #d1fae5; font-size: 12px; margin-bottom: 12px; }
+    .call-btn-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .call-now-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #16a34a;
+      color: #fff;
+      text-decoration: none;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
+    }
+    .call-now-btn.alt { background: var(--gold); color: #000; }
+
+    .btn-whatsapp {
+      width: 100%;
+      background: #25D366;
+      color: #000;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    /* Confirmation Screen */
+    .confirm-screen { text-align: center; padding: 10px 0; }
+    .check-circle {
+      width: 60px; height: 60px; background: var(--green); color: #fff;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 32px; margin: 0 auto 12px; font-weight: 900;
+    }
+    .footer-contact {
+      text-align: center;
+      margin-top: 24px;
+      padding: 16px;
+      background: #171717;
+      border-radius: 14px;
+      border: 1px solid #2a2a2a;
+    }
+    .footer-contact p { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="brand-title">AfHa <span>Kitchen</span></div>
+    <div class="tagline">❤️ Homemade with Love • Melapalayam</div>
+    <div class="badges">
+      <span class="badge highlight">🛵 Melapalayam Free Delivery</span>
+      <span class="badge">⏰ 10:00 AM - 8:30 PM</span>
+      <span class="badge">⏳ Book 1 Hour Before</span>
+    </div>
+  </div>
+
+  <div class="info-strip">
+    ✅ Freshly Made • Healthy Choice • Delicious Taste<br/>
+     Instagram: <b>@afha_melapalayam</b>
+  </div>
+
+  <div class="container">
+    <div class="section-title"> Special Combo Offers</div>
+    <div id="combos-list"></div>
+
+    <div class="section-title"> Snacks & Shawarma Menu</div>
+    <div id="menu-list"></div>
+
+    <div class="footer-contact">
+      <p>நேரடியாக ஆர்டர் செய்ய அல்லது சந்தேகங்களுக்கு அழைக்கவும்:</p>
+      <div class="call-btn-grid">
+        <a href="tel:+919042692355" class="call-now-btn"> CALL NOW: 90426 92355</a>
+        <a href="tel:+917845094328" class="call-now-btn alt"> CALL NOW: 78450 94328</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Cart Bar -->
+  <div class="cart-bar" id="cart-bar">
+    <div>
+      <div class="cart-total" id="bar-total">₹0</div>
+      <div class="cart-sub" id="bar-count">0 Items Selected</div>
+    </div>
+    <button class="btn-checkout" onclick="openCheckout()">Order Now ➔</button>
+  </div>
+
+  <!-- Checkout & Confirmation Modal -->
+  <div class="modal" id="checkout-modal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="modal-title">உங்கள் ஆர்டர் விவரம்</h2>
+        <button class="close-btn" onclick="closeCheckout()">✕</button>
+      </div>
+
+      <div id="checkout-form-view">
+        <div id="order-summary" style="background:#111; padding:10px; border-radius:10px; margin-bottom:12px; font-size:13px; line-height:1.6;"></div>
+
+        <div class="form-group">
+          <label>உங்கள் பெயர் (Name) *</label>
+          <input type="text" id="cust-name" placeholder="உதாரணம்: முகமது / சுடலை" />
+        </div>
+        <div class="form-group">
+          <label>மொபைல் எண் (Phone Number) *</label>
+          <input type="tel" id="cust-phone" placeholder="உங்கள் 10 இலக்க போன் நம்பர்" />
+        </div>
+        <div class="form-group">
+          <label>டெலிவரி முகவரி (Melapalayam Address) *</label>
+          <textarea id="cust-address" rows="2" placeholder="வீட்டு எண், தெரு பெயர், அடையாளம் (Landmark)"></textarea>
+        </div>
+
+        <!-- Payment Mode: Cash on Delivery -->
+        <div class="cod-box">
+          <div class="cod-title"> Payment Mode: Cash on Delivery (COD)</div>
+          <div class="cod-note">ஆர்டரை உறுதிப்படுத்த கீழே உள்ள எங்கள் எண்ணிற்கு Call Now அழுத்தித் தொடர்பு கொள்ளவும்:</div>
+          <div class="call-btn-grid">
+            <a href="tel:+919042692355" class="call-now-btn"> CALL NOW: 90426 92355</a>
+            <a href="tel:+917845094328" class="call-now-btn alt"> CALL NOW: 78450 94328</a>
+          </div>
+        </div>
+
+        <button class="btn-whatsapp" onclick="placeOrder()">✅ Confirm COD Order & Send WhatsApp</button>
+      </div>
+
+      <!-- Post-Order Confirmation View -->
+      <div id="order-success-view" class="confirm-screen" style="display:none;">
+        <div class="check-circle">✓</div>
+        <h3 style="color:#4ade80; font-size:20px; margin-bottom:6px;">ஆர்டர் பதிவு செய்யப்பட்டது!</h3>
+        <p style="font-size:13px; color:#ddd; margin-bottom:14px;">Cash on Delivery (COD) ஆர்டரை உடனடியாகத் தொடங்க கீழே உள்ள <b>CALL NOW</b> பட்டனை அழுத்தி எங்களை அழைக்கவும்:</p>
+        
+        <div class="cod-box">
+          <div class="cod-title">AfHa Kitchen Contact Numbers</div>
+          <div class="call-btn-grid" style="margin-top:10px;">
+            <a href="tel:+919042692355" class="call-now-btn"> CALL NOW: 90426 92355</a>
+            <a href="tel:+917845094328" class="call-now-btn alt"> CALL NOW: 78450 94328</a>
+          </div>
+        </div>
+
+        <button class="btn-whatsapp" onclick="sendWhatsAppAgain()"> WhatsApp-ல் ஆர்டர் விவரம் அனுப்பு</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MENU_ITEMS = [
+      {
+        id: 9,
+        category: 'combo',
+        tag: 'New Combo Offer',
+        isNew: true,
+        name: 'Bread Omelette + Rose Milk',
+        desc: 'சூப்பர் பிரெட் ஆம்லெட் + குளிர்ச்சியான ரோஸ் மில்க் காம்போ',
+        price: 69,
+        img: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=300&q=80'
+      },
+      {
+        id: 1,
+        category: 'combo',
+        tag: 'Sat & Sun Special',
+        name: '3 Corn Cheese Ball + 1 Shawarma',
+        desc: 'சூப்பர் காம்போ ஆஃபர்',
+        price: 99,
+        img: 'https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=300&q=80'
+      },
+      {
+        id: 2,
+        category: 'combo',
+        tag: 'Mega Combo',
+        name: '3 Chicken Shawarma Combo',
+        desc: '3 சுவையான ஷவர்மா காம்போ',
+        price: 149,
+        img: 'https://images.unsplash.com/photo-1662116765994-1e4200c43589?auto=format&fit=crop&w=300&q=80'
+      },
+      {
+        id: 3,
+        category: 'combo',
+        tag: 'Sat & Sun Special',
+        name: 'French Fries + 1 Mini Sandwich + 5 Momos',
+        desc: 'முழுமையான ஸ்நாக்ஸ் காம்போ',
+        price: 179,
+        img: 'https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=300&q=80'
+      },
+      {
+        id: 10,
+        category: 'regular',
+        tag: 'Today Special',
+        isNew: true,
+        name: 'Bread Omelette',
+        desc: 'சூடான சுவையான பிரெட் ஆம்லெட்',
+        price: 45,
+        img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=300&q=80'
+      },
+      {
+        id: 4,
+        category: 'regular',
+        tag: 'Best Seller',
+        name: 'Chicken Shawarma (1 Pc)',
+        desc: 'Homemade special mayonnaise & chicken',
+        price: 59,
+        img: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=300&q=80'
+      },
+      {
+        id: 5,
+        category: 'regular',
+        tag: 'Crispy',
+        name: 'Corn Cheese Ball (5 Pcs)',
+        desc: 'மொறுமொறுப்பான சீஸ் பால்ஸ்',
+        price: 49,
+        img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=300&q=80'
+      },
+      {
+        id: 6,
+        category: 'regular',
+        tag: 'Hot & Steamed',
+        name: 'Chicken Momos (5 Pcs)',
+        desc: 'காரசாரமான சட்னியுடன்',
+        price: 79,
+        img: 'https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&w=300&q=80'
+      },
+      {
+        id: 7,
+        category: 'regular',
+        tag: 'Value Pack',
+        name: 'Chicken Momos (10 Pcs)',
+        desc: '10 பீஸ் சிக்கன் மோமோஸ்',
+        price: 149,
+        img: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=300&q=80'
+      },
+      {
+        id: 8,
+        category: 'regular',
+        tag: 'Cool & Fresh',
+        name: 'Rose Milk',
+        desc: 'குளிர்ச்சியான ரோஸ் மில்க்',
+        price: 35,
+        img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=300&q=80'
+      }
+    ];
+
+    let cart = {};
+    let lastWhatsAppUrl = '';
+
+    function renderMenu() {
+      const combosEl = document.getElementById('combos-list');
+      const menuEl = document.getElementById('menu-list');
+      combosEl.innerHTML = '';
+      menuEl.innerHTML = '';
+
+      MENU_ITEMS.forEach(item => {
+        const qty = cart[item.id] || 0;
+        const card = document.createElement('div');
+        card.className = 'menu-card' + (item.category === 'combo' ? ' offer' : '');
+        card.innerHTML = `
+          <img src="${item.img}" alt="${item.name}" class="food-img" loading="lazy" />
+          <div class="item-info">
+            <span class="item-tag ${item.isNew ? 'new' : ''}">${item.tag}</span>
+            <div class="item-name">${item.name}</div>
+            <div class="item-desc">${item.desc}</div>
+            <div class="item-bottom">
+              <div class="item-price">₹${item.price}</div>
+              <div class="qty-box">
+                ${qty === 0 
+                  ? `<button class="btn-add" onclick="updateQty(${item.id}, 1)">+ ADD</button>`
+                  : `<div class="qty-ctrl">
+                       <button onclick="updateQty(${item.id}, -1)">−</button>
+                       <span>${qty}</span>
+                       <button onclick="updateQty(${item.id}, 1)">+</button>
+                     </div>`
+                }
+              </div>
+            </div>
+          </div>
+        `;
+        if (item.category === 'combo') combosEl.appendChild(card);
+        else menuEl.appendChild(card);
+      });
+      updateBar();
+    }
+
+    function updateQty(id, delta) {
+      cart[id] = (cart[id] || 0) + delta;
+      if (cart[id] <= 0) delete cart[id];
+      renderMenu();
+    }
+
+    function updateBar() {
+      let total = 0, count = 0;
+      Object.keys(cart).forEach(id => {
+        const item = MENU_ITEMS.find(i => i.id == id);
+        total += item.price * cart[id];
+        count += cart[id];
+      });
+      const bar = document.getElementById('cart-bar');
+      if (count > 0) {
+        bar.classList.add('active');
+        document.getElementById('bar-total').innerText = '₹' + total;
+        document.getElementById('bar-count').innerText = count + ' Item(s) • Free Delivery';
+      } else {
+        bar.classList.remove('active');
+      }
+    }
+
+    function openCheckout() {
+      let html = '';
+      let total = 0;
+      Object.keys(cart).forEach(id => {
+        const item = MENU_ITEMS.find(i => i.id == id);
+        const sub = item.price * cart[id];
+        total += sub;
+        html += `<div>• ${item.name} × ${cart[id]} = <b>₹${sub}</b></div>`;
+      });
+      html += `<div style="border-top:1px solid #333; margin-top:6px; padding-top:6px; color:#ffcc00; font-size:15px;"><b>மொத்த தொகை (COD): ₹${total}</b> (Free Delivery)</div>`;
+      document.getElementById('order-summary').innerHTML = html;
+      document.getElementById('checkout-form-view').style.display = 'block';
+      document.getElementById('order-success-view').style.display = 'none';
+      document.getElementById('modal-title').innerText = 'Cash on Delivery (COD) ஆர்டர்';
+      document.getElementById('checkout-modal').classList.add('open');
+    }
+
+    function closeCheckout() {
+      document.getElementById('checkout-modal').classList.remove('open');
+    }
+
+    function placeOrder() {
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const address = document.getElementById('cust-address').value.trim();
+
+      if
+
