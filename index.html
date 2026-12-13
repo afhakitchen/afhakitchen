@@ -31,9 +31,6 @@ body{background:var(--bg);color:#fff;padding-bottom:95px}
 .item-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
 .item-price{font-size:18px;font-weight:900;color:var(--gold)}
 .btn-add{background:var(--gold);color:#000;border:none;padding:7px 14px;border-radius:9px;font-weight:800;font-size:13px;cursor:pointer}
-.qty-ctrl{display:flex;align-items:center;background:#2b2b2b;border-radius:9px;border:1px solid var(--gold)}
-.qty-ctrl button{background:transparent;color:var(--gold);border:none;width:28px;height:30px;font-size:17px;font-weight:900;cursor:pointer}
-.qty-ctrl span{padding:0 7px;font-weight:800;font-size:14px}
 .cart-bar{position:fixed;bottom:0;left:0;right:0;background:#181818;border-top:2px solid var(--gold);padding:12px 16px;display:none;justify-content:space-between;align-items:center;z-index:90}
 .cart-bar.active{display:flex}
 .cart-total{font-size:17px;font-weight:900;color:var(--gold)}
@@ -60,6 +57,7 @@ body{background:var(--bg);color:#fff;padding-bottom:95px}
 </style>
 </head>
 <body>
+
 <div class="header">
   <div class="brand-title">AfHa <span>Kitchen</span></div>
   <div class="tagline">❤️ Homemade with Love • Melapalayam</div>
@@ -69,12 +67,114 @@ body{background:var(--bg);color:#fff;padding-bottom:95px}
     <span class="badge">⏳ Book 1 Hour Before</span>
   </div>
 </div>
+
 <div class="info-strip">✅ Freshly Made • Healthy Choice • Delicious Taste<br/>📸 Instagram: <b>@afha_melapalayam</b></div>
+
 <div class="container">
   <div class="section-title">🔥 Special Combo Offers</div>
-  <div id="combos-list"></div>
+
+  <div class="menu-card offer">
+    <img src="https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=300&q=80" class="food-img"/>
+    <div class="item-info">
+      <span class="item-tag new">New Combo Offer</span>
+      <div class="item-name">Bread Omelette + Rose Milk</div>
+      <div class="item-desc">சூப்பர் பிரெட் ஆம்லெட் + ரோஸ் மில்க் காம்போ</div>
+      <div class="item-bottom"><div class="item-price">₹69</div><button class="btn-add" onclick="addItem('Bread Omelette + Rose Milk',69)">+ ADD</button></div>
+    </div>
+  </div>
+
+  <div class="menu-card offer">
+    <img src="https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=300&q=80" class="food-img"/>
+    <div class="item-info">
+      <span class="item-tag">Sat & Sun Special</span>
+      <div class="item-name">3 Corn Cheese Ball + 1 Shawarma</div>
+      <div class="item-desc">சூப்பர் காம்போ ஆஃபர்</div>
+      <div class="item-bottom"><div class="item-price">₹99</div><button class="btn-add" onclick="addItem('3 Corn Cheese Ball + 1 Shawarma',99)">+ ADD</button></div>
+    </div>
+  </div>
+
+  <div class="menu-card offer">
+    <img src="https://images.unsplash.com/photo-1662116765994-1e4200c43589?auto=format&fit=crop&w=300&q=80" class="food-img"/>
+    <div class="item-info">
+      <span class="item-tag">Mega Combo</span>
+      <div class="item-name">3 Chicken Shawarma Combo</div>
+      <div class="item-desc">3 சுவையான ஷவர்மா காம்போ</div>
+      <div class="item-bottom"><div class="item-price">₹149</div><button class="btn-add" onclick="addItem('3 Chicken Shawarma Combo',149)">+ ADD</button></div>
+    </div>
+  </div>
+
+  <div class="menu-card offer">
+    <img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=300&q=80" class="food-img"/>
+    <div class="item-info">
+      <span class="item-tag">Sat & Sun Special</span>
+      <div class="item-name">French Fries + 1 Mini Sandwich + 5 Momos</div>
+      <div class="item-desc">முழுமையான ஸ்நாக்ஸ் காம்போ</div>
+      <div class="item-bottom"><div class="item-price">₹179</div><button class="btn-add" onclick="addItem('French Fries + 1 Mini Sandwich + 5 Momos',179)">+ ADD</button></div>
+    </div>
+  </div>
+
   <div class="section-title">🍔 Snacks & Shawarma Menu</div>
-  <div id="menu-list"></div>
+
+  <div class="menu-card">
+    <img src="https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=300&q=80" class="food-img"/>
+    <div class="item-info">
+      <span class="item-tag new">Today Special</span>
+      <div class="item-name">Bread Omelette</div>
+      <div class="item-desc">சூடான சுவையான பிரெட் ஆம்லெட்</div>
+      <div class="item-bottom"><div class="item-price">₹45</div><button class="btn-add" onclick="addItem('Bread Omelette',45)">+ ADD</button></div>
+    </div>
+  </div>
+
+  <div class="menu-card">
+    <img src="https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=300&q=80" class="food-img"/>
+    <div class="item-info">
+      <span class="item-tag">Best Seller</span>
+      <div class="item-name">Chicken Shawarma (1 Pc)</div>
+      <div class="item-desc">Homemade special mayonnaise & chicken</div>
+      <div class="item-bottom"><div class="item-price">₹59</div><button class="btn-add" onclick="addItem('Chicken Shawarma (1 Pc)',59)">+ ADD</button></div>
+    </div>
+  </div>
+
+  <div class="menu-card">
+    <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=300&q=80" class="food-img"/>
+    <div class="item-info">
+      <span class="item-tag">Crispy</span>
+      <div class="item-name">Corn Cheese Ball (5 Pcs)</div>
+      <div class="item-desc">மொறுமொறுப்பான சீஸ் பால்ஸ்</div>
+      <div class="item-bottom"><div class="item-price">₹49</div><button class="btn-add" onclick="addItem('Corn Cheese Ball (5 Pcs)',49)">+ ADD</button></div>
+    </div>
+  </div>
+
+  <div class="menu-card">
+    <img src="https://images.unsplash.com/photo-1625220194771-7ebdea0b70b9?auto=format&fit=crop&w=300&q=80" class="food-img"/>
+    <div class="item-info">
+      <span class="item-tag">Hot & Steamed</span>
+      <div class="item-name">Chicken Momos (5 Pcs)</div>
+      <div class="item-desc">காரசாரமான சட்னியுடன்</div>
+      <div class="item-bottom"><div class="item-price">₹79</div><button class="btn-add" onclick="addItem('Chicken Momos (5 Pcs)',79)">+ ADD</button></div>
+    </div>
+  </div>
+
+  <div class="menu-card">
+    <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=300&q=80" class="food-img"/>
+    <div class="item-info">
+      <span class="item-tag">Value Pack</span>
+      <div class="item-name">Chicken Momos (10 Pcs)</div>
+      <div class="item-desc">10 பீஸ் சிக்கன் மோமோஸ்</div>
+      <div class="item-bottom"><div class="item-price">₹149</div><button class="btn-add" onclick="addItem('Chicken Momos (10 Pcs)',149)">+ ADD</button></div>
+    </div>
+  </div>
+
+  <div class="menu-card">
+    <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=300&q=80" class="food-img"/>
+    <div class="item-info">
+      <span class="item-tag">Cool & Fresh</span>
+      <div class="item-name">Rose Milk</div>
+      <div class="item-desc">குளிர்ச்சியான ரோஸ் மில்க்</div>
+      <div class="item-bottom"><div class="item-price">₹35</div><button class="btn-add" onclick="addItem('Rose Milk',35)">+ ADD</button></div>
+    </div>
+  </div>
+
   <div class="footer-contact">
     <p>நேரடியாக ஆர்டர் செய்ய அல்லது சந்தேகங்களுக்கு அழைக்கவும்:</p>
     <div class="call-btn-grid">
@@ -83,13 +183,15 @@ body{background:var(--bg);color:#fff;padding-bottom:95px}
     </div>
   </div>
 </div>
+
 <div class="cart-bar" id="cart-bar">
   <div><div class="cart-total" id="bar-total">₹0</div><div class="cart-sub" id="bar-count">0 Items</div></div>
   <button class="btn-checkout" onclick="openCheckout()">Order Now ➔</button>
 </div>
+
 <div class="modal" id="checkout-modal">
   <div class="modal-box">
-    <div class="modal-header"><h2 id="modal-title">உங்கள் ஆர்டர் விவரம்</h2><button class="close-btn" onclick="closeCheckout()">✕</button></div>
+    <div class="modal-header"><h2>உங்கள் ஆர்டர் விவரம்</h2><button class="close-btn" onclick="closeCheckout()">✕</button></div>
     <div id="checkout-form-view">
       <div id="order-summary" style="background:#111;padding:10px;border-radius:10px;margin-bottom:12px;font-size:13px;line-height:1.6"></div>
       <div class="form-group"><label>உங்கள் பெயர் (Name) *</label><input type="text" id="cust-name" placeholder="உதாரணம்: முகமது / சுடலை"/></div>
@@ -118,9 +220,46 @@ body{background:var(--bg);color:#fff;padding-bottom:95px}
     </div>
   </div>
 </div>
+
 <script>
-const ITEMS=[
-{id:9,c:'combo',t:'New Combo Offer',n:1,name:'Bread Omelette + Rose Milk',d:'சூப்பர் பிரெட் ஆம்லெட் + ரோஸ் மில்க் காம்போ',p:69,img:'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=300&q=80'},
-{id:1,c:'combo',t:'Sat & Sun Special',name:'3 Corn Cheese Ball + 1 Shawarma',d:'சூப்பர் காம்போ ஆஃபர்',p:99,img:'https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=300&q=80'},
-{id:2,c:'combo',t:'Mega Combo',name:'3 Chicken Shawarma Combo',d:'3 சுவையான ஷவர்மா காம்போ',p:149,img:'https://images.unsplash.com/photo-1662116765994-1e4200c43589?auto=format&fit=crop&w=300&q=80'},
-{id:3,c:'combo',t:'Sat & Sun Special',name:'French Fries + 1 Mini Sandwich + 5 Momos',d:'முழுமையான ஸ்நாக்ஸ் காம்போ',p:179,img:'
+let cart={},lastUrl='';
+function addItem(n,p){
+  if(!cart[n])cart[n]={p:p,q:0};
+  cart[n].q++;
+  let tot=0,cnt=0;
+  Object.keys(cart).forEach(k=>{tot+=cart[k].p*cart[k].q;cnt+=cart[k].q});
+  document.getElementById('cart-bar').classList.add('active');
+  document.getElementById('bar-total').innerText='₹'+tot;
+  document.getElementById('bar-count').innerText=cnt+' Item(s) • Free Delivery';
+}
+function openCheckout(){
+  let h='',tot=0;
+  Object.keys(cart).forEach(k=>{let s=cart[k].p*cart[k].q;tot+=s;h+=`<div>• ${k} × ${cart[k].q} = <b>₹${s}</b> <button onclick="remItem('${k}')" style="background:#333;color:#ff6b6b;border:none;padding:1px 6px;border-radius:4px;margin-left:6px">✕</button></div>`});
+  h+=`<div style="border-top:1px solid #333;margin-top:6px;padding-top:6px;color:#ffcc00;font-size:15px"><b>மொத்த தொகை (COD): ₹${tot}</b></div>`;
+  document.getElementById('order-summary').innerHTML=h;
+  document.getElementById('checkout-form-view').style.display='block';
+  document.getElementById('order-success-view').style.display='none';
+  document.getElementById('checkout-modal').classList.add('open');
+}
+function remItem(k){
+  delete cart[k];
+  let tot=0,cnt=0;
+  Object.keys(cart).forEach(x=>{tot+=cart[x].p*cart[x].q;cnt+=cart[x].q});
+  if(cnt===0){document.getElementById('cart-bar').classList.remove('active');closeCheckout()}
+  else{document.getElementById('bar-total').innerText='₹'+tot;document.getElementById('bar-count').innerText=cnt+' Item(s)';openCheckout()}
+}
+function closeCheckout(){document.getElementById('checkout-modal').classList.remove('open')}
+function placeOrder(){
+  const nm=document.getElementById('cust-name').value.trim(),ph=document.getElementById('cust-phone').value.trim(),ad=document.getElementById('cust-address').value.trim();
+  if(!nm||!ph||!ad){alert('பெயர், போன் நம்பர் மற்றும் முகவரியை உள்ளிடவும்.');return}
+  let l=['*🍽️ NEW ORDER - AfHa Kitchen*','-------------------'],tot=0;
+  Object.keys(cart).forEach(k=>{let s=cart[k].p*cart[k].q;tot+=s;l.push(`▪️ ${k} x ${cart[k].q} = ₹${s}`)});
+  l.push('-------------------',`*Total:* ₹${tot} (Free Delivery)`,'*Payment:* Cash on Delivery (COD)',`*Name:* ${nm}`,`*Phone:* ${ph}`,`*Address:* ${ad}`);
+  lastUrl=`https://wa.me/919042692355?text=${encodeURIComponent(l.join('\n'))}`;
+  document.getElementById('checkout-form-view').style.display='none';
+  document.getElementById('order-success-view').style.display='block';
+  window.open(lastUrl,'_blank');
+}
+</script>
+</body>
+</html>
