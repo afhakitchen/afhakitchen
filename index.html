@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="logoo.png" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="AfHa Kitchen - Melapalayam | Homemade with Love" />
-  <meta property="og:description" content="🛵 Melapalayam Free Delivery • Freshly Made Shawarma, Cheese Balls, Momos, Bread Omelette & Rose Milk" />
+  <meta property="og:description" content="🛵 Melapalayam Free Delivery • Freshly Made Shawarma, Burgers, Loaded Fries, Prawn Stick, Momos & Rose Milk" />
   <meta property="og:url" content="https://afhakitchen.github.io/afhakitchen/" />
   <meta property="og:image" content="https://afhakitchen.github.io/afhakitchen/logoo.png" />
   <meta property="og:image:type" content="image/png" />
@@ -42,7 +42,7 @@
     .slider-arrow { position: absolute; top: calc(50% - 8px); transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; border: none; background: rgba(0,0,0,0.65); color: var(--gold); font-size: 20px; font-weight: 900; cursor: pointer; z-index: 2; }
     .slider-arrow.prev { left: 22px; }
     .slider-arrow.next { right: 22px; }
-    .slider-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+    .slider-dots { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
     .slider-dots button { width: 8px; height: 8px; border-radius: 8px; border: none; background: #444; padding: 0; cursor: pointer; }
     .slider-dots button.active { width: 22px; background: var(--gold); }
     .item-tag { display: inline-block; background: var(--red); color: #fff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 6px; margin-bottom: 5px; text-transform: uppercase; }
@@ -97,7 +97,13 @@
 
   <div class="offer-slider">
     <div class="slider-track" id="slider-track">
-      <div class="slide"><img src="file_0000000043dc821196f3ed3459e008e2.png" alt="Bread Omelette ₹45" /></div>
+      <div class="slide"><img src="1797600998750.png" alt="Prawn Stick ₹99" /></div>
+      <div class="slide"><img src="IMG-20261218-WA0019.jpg" alt="Chicken Burger + French Fries ₹149" loading="lazy" /></div>
+      <div class="slide"><img src="IMG-20261218-WA0018.jpg" alt="Chicken Loaded Fries ₹149" loading="lazy" /></div>
+      <div class="slide"><img src="IMG-20261218-WA0022.jpg" alt="KFC Veg Burger ₹99" loading="lazy" /></div>
+      <div class="slide"><img src="IMG-20261218-WA0024.jpg" alt="Potato KFC + Mojito ₹89" loading="lazy" /></div>
+      <div class="slide"><img src="IMG-20261218-WA0023.jpg" alt="Bread Omelette + Smiley ₹69" loading="lazy" /></div>
+      <div class="slide"><img src="file_0000000043dc821196f3ed3459e008e2.png" alt="Bread Omelette ₹45" loading="lazy" /></div>
       <div class="slide"><img src="file_000000009bc882119b8619e56189bc1e.png" alt="3 Corn Cheese Ball + 1 Shawarma ₹99" loading="lazy" /></div>
       <div class="slide"><img src="file_00000000240882118b767a2a9d2ae507.png" alt="3 Shawarma ₹149" loading="lazy" /></div>
       <div class="slide"><img src="file_000000002e188211b2d2aea683cc302f.png" alt="French Fries + 1 Mini Sandwich + 5 Momos ₹179" loading="lazy" /></div>
@@ -113,7 +119,7 @@
   <div class="container">
     <div class="section-title">🔥 Special Combo Offers</div>
     <div id="combos-list"></div>
-    <div class="section-title">🍔 Snacks & Shawarma Menu</div>
+    <div class="section-title">🍔 Snacks, Burgers & Shawarma Menu</div>
     <div id="menu-list"></div>
     <div class="footer-contact">
       <p>நேரடியாக ஆர்டர் செய்ய அல்லது சந்தேகங்களுக்கு அழைக்கவும்:</p>
@@ -164,10 +170,16 @@
 
   <script>
     const MENU_ITEMS = [
-      { id: 9, c: 'combo', n: 1, tag: 'New Combo Offer', name: 'Bread Omelette + Rose Milk', desc: 'சூப்பர் பிரெட் ஆம்லெட் + குளிர்ச்சியான ரோஸ் மில்க் காம்போ', price: 69, img: 'file_0000000043dc821196f3ed3459e008e2.png' },
+      { id: 11, c: 'combo', n: 1, tag: 'Sat & Sun Offer', name: 'Prawn Stick', desc: 'மொறுமொறுப்பான பிரான் ஸ்டிக் • Free Delivery in Melapalayam', price: 99, img: '1797600998750.png' },
+      { id: 14, c: 'combo', n: 1, tag: 'New Combo Offer', name: 'Chicken Burger + French Fries', desc: 'சிக்கன் பர்கர் + கிரிஸ்பி பிரெஞ்ச் பிரைஸ் காம்போ', price: 149, img: 'IMG-20261218-WA0019.jpg' },
+      { id: 15, c: 'combo', n: 1, tag: 'New Combo Offer', name: 'Potato KFC + Mojito', desc: 'ஸ்பைசி பொட்டேட்டோ KFC + குளிர்ச்சியான மொஜிட்டோ', price: 89, img: 'IMG-20261218-WA0024.jpg' },
+      { id: 16, c: 'combo', n: 1, tag: 'New Combo Offer', name: 'Bread Omelette + Smiley', desc: 'பிரெட் ஆம்லெட் + ஸ்மைலி காம்போ', price: 69, img: 'IMG-20261218-WA0023.jpg' },
+      { id: 9, c: 'combo', n: 1, tag: 'Combo Offer', name: 'Bread Omelette + Rose Milk', desc: 'சூப்பர் பிரெட் ஆம்லெட் + குளிர்ச்சியான ரோஸ் மில்க் காம்போ', price: 69, img: 'file_0000000043dc821196f3ed3459e008e2.png' },
       { id: 1, c: 'combo', tag: 'Sat & Sun Special', name: '3 Corn Cheese Ball + 1 Shawarma', desc: 'சூப்பர் காம்போ ஆஃபர்', price: 99, img: 'file_000000009bc882119b8619e56189bc1e.png' },
       { id: 2, c: 'combo', tag: 'Mega Combo', name: '3 Chicken Shawarma Combo', desc: '3 சுவையான ஷவர்மா காம்போ', price: 149, img: 'file_00000000240882118b767a2a9d2ae507.png' },
       { id: 3, c: 'combo', tag: 'Sat & Sun Special', name: 'French Fries + 1 Mini Sandwich + 5 Momos', desc: 'முழுமையான ஸ்நாக்ஸ் காம்போ', price: 179, img: 'file_000000002e188211b2d2aea683cc302f.png' },
+      { id: 12, c: 'reg', n: 1, tag: 'New Special', name: 'KFC Veg Burger', desc: 'கிரிஸ்பி KFC வெஜ் பர்கர்', price: 99, img: 'IMG-20261218-WA0022.jpg' },
+      { id: 13, c: 'reg', n: 1, tag: 'New Special', name: 'Chicken Loaded Fries', desc: 'கிரிஸ்பி சிக்கன் லோடட் பிரைஸ்', price: 149, img: 'IMG-20261218-WA0018.jpg' },
       { id: 10, c: 'reg', n: 1, tag: 'Today Special', name: 'Bread Omelette', desc: 'சூடான சுவையான பிரெட் ஆம்லெட்', price: 45, img: 'file_0000000043dc821196f3ed3459e008e2.png' },
       { id: 4, c: 'reg', tag: 'Best Seller', name: 'Chicken Shawarma (1 Pc)', desc: 'Homemade special mayonnaise & chicken', price: 59, img: 'file_0000000012d482119ca21dbb04249962.png' },
       { id: 5, c: 'reg', tag: 'Crispy', name: 'Corn Cheese Ball (5 Pcs)', desc: 'மொறுமொறுப்பான சீஸ் பால்ஸ்', price: 49, img: 'file_000000005a708211badd8e411799edc5.png' },
@@ -206,21 +218,4 @@
       if (!nm || !ph || !ad) { alert('பெயர், போன் நம்பர் மற்றும் முகவரியை உள்ளிடவும்.'); return; }
       let l = ['*🍽️ NEW ORDER - AfHa Kitchen*', '--------------------------'], tot = 0;
       Object.keys(cart).forEach(id => { const x = MENU_ITEMS.find(i => i.id == id), s = x.price * cart[id]; tot += s; l.push(`▪️ ${x.name} x ${cart[id]} = ₹${s}`); });
-      l.push('--------------------------', `*Total Amount:* ₹${tot} (Free Delivery)`, '*Payment:* Cash on Delivery (COD)', `*Name:* ${nm}`, `*Phone:* ${ph}`, `*Address:* ${ad}`);
-      lastWhatsAppUrl = `https://wa.me/919042692355?text=${encodeURIComponent(l.join('\n'))}`;
-      document.getElementById('checkout-form-view').style.display = 'none';
-      document.getElementById('order-success-view').style.display = 'block';
-      window.open(lastWhatsAppUrl, '_blank');
-    }
-    renderMenu();
-    const track = document.getElementById('slider-track'), slides = track.querySelectorAll('.slide'), dotsEl = document.getElementById('slider-dots');
-    let slideIndex = 0, autoTimer;
-    slides.forEach((_, i) => { const d = document.createElement('button'); d.onclick = () => goToSlide(i); dotsEl.appendChild(d); });
-    function goToSlide(i) { slideIndex = (i + slides.length) % slides.length; track.scrollTo({ left: slideIndex * track.clientWidth }); updateDots(); restartAuto(); }
-    function slideBy(d) { goToSlide(slideIndex + d); }
-    function updateDots() { dotsEl.querySelectorAll('button').forEach((d, i) => d.classList.toggle('active', i === slideIndex)); }
-    function restartAuto() { clearInterval(autoTimer); autoTimer = setInterval(() => goToSlide(slideIndex + 1), 4000); }
-    updateDots(); restartAuto();
-  </script>
-</body>
-</html>
+      l.push('--------------------------', `*Total Amount:* ₹${tot} (Free Delivery)`, '*Payment:* Cash on 
