@@ -218,4 +218,23 @@
     function placeOrder() {
       const nm = document.getElementById('cust-name').value.trim(), ph = document.getElementById('cust-phone').value.trim(), ad = document.getElementById('cust-address').value.trim();
       if (!nm || !ph || !ad) { alert('பெயர், போன் நம்பர் மற்றும் முகவரியை உள்ளிடவும்.'); return; }
-      let l = ['*🍽️ NEW ORDER - AfHa Kitchen*'
+      let l = ['*🍽️ NEW ORDER - AfHa Kitchen*', '--------------------------'], tot = 0;
+      Object.keys(cart).forEach(id => { const x = MENU_ITEMS.find(i => i.id == id), s = x.price * cart[id]; tot += s; l.push(`▪️ ${x.name} x ${cart[id]} = ₹${s}`); });
+      l.push('--------------------------', `*Total Amount:* ₹${tot} (Free Delivery)`, '*Payment:* Cash on Delivery (COD)', `*Name:* ${nm}`, `*Phone:* ${ph}`, `*Address:* ${ad}`);
+      lastWhatsAppUrl = `https://wa.me/919042692355?text=${encodeURIComponent(l.join('\n'))}`;
+      document.getElementById('checkout-form-view').style.display = 'none';
+      document.getElementById('order-success-view').style.display = 'block';
+      window.open(lastWhatsAppUrl, '_blank');
+    }
+    renderMenu();
+    const track = document.getElementById('slider-track'), slides = track.querySelectorAll('.slide'), dotsEl = document.getElementById('slider-dots');
+    let slideIndex = 0, autoTimer;
+    slides.forEach((_, i) => { const d = document.createElement('button'); d.onclick = () => goToSlide(i); dotsEl.appendChild(d); });
+    function goToSlide(i) { slideIndex = (i + slides.length) % slides.length; track.scrollTo({ left: slideIndex * track.clientWidth }); updateDots(); restartAuto(); }
+    function slideBy(d) { goToSlide(slideIndex + d); }
+    function updateDots() { dotsEl.querySelectorAll('button').forEach((d, i) => d.classList.toggle('active', i === slideIndex)); }
+    function restartAuto() { clearInterval(autoTimer); autoTimer = setInterval(() => goToSlide(slideIndex + 1), 4000); }
+    updateDots(); restartAuto();
+  </script>
+</body>
+</html>
