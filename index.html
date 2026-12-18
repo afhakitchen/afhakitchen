@@ -9,7 +9,7 @@
   <link rel="apple-touch-icon" href="logoo.png" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="AfHa Kitchen - Melapalayam | Homemade with Love" />
-  <meta property="og:description" content="🛵 Melapalayam Free Delivery • Freshly Made Shawarma, Burgers, Loaded Fries, Prawn Stick, Momos & Rose Milk" />
+  <meta property="og:description" content="🛵 Melapalayam Free Delivery • Freshly Made Shawarma, Burgers, Loaded Fries, Egg Roll, Prawn Stick, Momos & Rose Milk" />
   <meta property="og:url" content="https://afhakitchen.github.io/afhakitchen/" />
   <meta property="og:image" content="https://afhakitchen.github.io/afhakitchen/logoo.png" />
   <meta property="og:image:type" content="image/png" />
@@ -97,7 +97,8 @@
 
   <div class="offer-slider">
     <div class="slider-track" id="slider-track">
-      <div class="slide"><img src="1797600998750.png" alt="Prawn Stick ₹99" /></div>
+      <div class="slide"><img src="IMG-20261218-WA0026.jpg" alt="Egg Roll (6 Pieces) ₹59" /></div>
+      <div class="slide"><img src="1797600998750.png" alt="Prawn Stick ₹99" loading="lazy" /></div>
       <div class="slide"><img src="IMG-20261218-WA0019.jpg" alt="Chicken Burger + French Fries ₹149" loading="lazy" /></div>
       <div class="slide"><img src="IMG-20261218-WA0018.jpg" alt="Chicken Loaded Fries ₹149" loading="lazy" /></div>
       <div class="slide"><img src="IMG-20261218-WA0022.jpg" alt="KFC Veg Burger ₹99" loading="lazy" /></div>
@@ -170,6 +171,7 @@
 
   <script>
     const MENU_ITEMS = [
+      { id: 17, c: 'reg', n: 1, tag: 'New Special', name: 'Egg Roll (6 Pieces)', desc: 'சுவையான எக் ரோல் (6 பீஸ்) • Free Delivery in Melapalayam', price: 59, img: 'IMG-20261218-WA0026.jpg' },
       { id: 11, c: 'combo', n: 1, tag: 'Sat & Sun Offer', name: 'Prawn Stick', desc: 'மொறுமொறுப்பான பிரான் ஸ்டிக் • Free Delivery in Melapalayam', price: 99, img: '1797600998750.png' },
       { id: 14, c: 'combo', n: 1, tag: 'New Combo Offer', name: 'Chicken Burger + French Fries', desc: 'சிக்கன் பர்கர் + கிரிஸ்பி பிரெஞ்ச் பிரைஸ் காம்போ', price: 149, img: 'IMG-20261218-WA0019.jpg' },
       { id: 15, c: 'combo', n: 1, tag: 'New Combo Offer', name: 'Potato KFC + Mojito', desc: 'ஸ்பைசி பொட்டேட்டோ KFC + குளிர்ச்சியான மொஜிட்டோ', price: 89, img: 'IMG-20261218-WA0024.jpg' },
@@ -216,6 +218,4 @@
     function placeOrder() {
       const nm = document.getElementById('cust-name').value.trim(), ph = document.getElementById('cust-phone').value.trim(), ad = document.getElementById('cust-address').value.trim();
       if (!nm || !ph || !ad) { alert('பெயர், போன் நம்பர் மற்றும் முகவரியை உள்ளிடவும்.'); return; }
-      let l = ['*🍽️ NEW ORDER - AfHa Kitchen*', '--------------------------'], tot = 0;
-      Object.keys(cart).forEach(id => { const x = MENU_ITEMS.find(i => i.id == id), s = x.price * cart[id]; tot += s; l.push(`▪️ ${x.name} x ${cart[id]} = ₹${s}`); });
-      l.push('--------------------------', `*Total Amount:* ₹${tot} (Free Delivery)`, '*Payment:* Cash on 
+      let l = ['*🍽️ NEW ORDER - AfHa Kitchen*'
